@@ -1,0 +1,2936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ortus Talent Solutions</title>
+  <link rel="icon" href="C:\Users\manoj\OneDrive\Desktop\Project\Gallary\Capture.PNG" />
+
+  <!-- ================= CSS SECTION ================= -->
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+.page-view { display: none; }
+.page-view.active-page { display: block; }
+
+
+    /* Horizontal Row Header */
+    .top-header {
+      width: 100%;
+      background: linear-gradient(90deg, #061436 0%, #0b2256 100%);
+      color: #ffffff;
+      padding: 16px 35px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .top-header h2 {
+      font-size: 1.35rem;
+      letter-spacing: 0.5px;
+      border-left: 4px solid #f97316;
+      padding-left: 12px;
+    }
+
+.nav-links a {
+  cursor: pointer;
+}
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: all 0.25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: linear-gradient(90deg, #f97316, #ea580c);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.35);
+    }
+
+    /* Main Content Directly Under Header */
+    .main-content {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 20px;
+    }
+
+    .dashboard-header {
+      margin-bottom: 22px;
+    }
+
+    .dashboard-header h1 {
+      color: #0f172a;
+      font-size: 1.85rem;
+      font-weight: 700;
+    }
+
+    /* Hero Banner Container */
+    .hero-banner {
+      position: relative;
+      width: 100%;
+      height: 525px;
+      border-radius: 0px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(11, 34, 86, 0.22);
+      background: linear-gradient(135deg, #0b2256 0%, #153885 100%);
+    }
+
+/* 1. Primary Woman Image (Shifted Further Right) */
+    .woman-primary {
+      position: absolute;
+      top: 0;
+      right: -45px;
+      width: 78%;
+      height: 100%;
+      object-fit: cover;
+      object-position: right 18%;
+      z-index: 2;
+      filter: contrast(1.08) brightness(1.04) saturate(1.1);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 22%, black 100%);
+      mask-image: linear-gradient(to right, transparent 0%, black 22%, black 100%);
+      transition: transform 0.7s ease;
+    }
+
+    /* 2. Secondary Half-Faded Echo Image */
+    .woman-ghost {
+      position: absolute;
+      top: -15px;
+      right: 115px;
+      width: 76%;
+      height: 112%;
+      object-fit: cover;
+      object-position: right 15%;
+      z-index: 1;
+      opacity: 0.32;
+      mix-blend-mode: luminosity;
+      filter: contrast(1.15) brightness(1.1);
+      -webkit-mask-image: linear-gradient(to right, transparent 5%, black 35%, black 75%, transparent 98%);
+      mask-image: linear-gradient(to right, transparent 5%, black 35%, black 75%, transparent 98%);
+      transition: transform 0.9s ease;
+    }
+
+
+    /* Subtle Parallax Hover Effect */
+    .hero-banner:hover .woman-primary {
+      transform: scale(1.03) translateX(4px);
+    }
+
+    .hero-banner:hover .woman-ghost {
+      transform: scale(1.05) translateX(-6px);
+    }
+
+    /* Navy-to-Transparent Gradient Overlay */
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(
+        95deg,
+        rgba(11, 34, 86, 0.96) 0%,
+        rgba(11, 34, 86, 0.82) 38%,
+        rgba(11, 34, 86, 0.18) 68%,
+        rgba(249, 115, 22, 0.12) 100%
+      );
+      pointer-events: none;
+    }
+
+    /* Glowing Orange Accent */
+    .glow-accent {
+      position: absolute;
+      top: -50px;
+      right: 90px;
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, rgba(249, 115, 22, 0.38) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Ortus Solutions Logo Card */
+    .logo-overlay {
+      position: absolute;
+      top: 32px;
+      left: 48px;
+      z-index: 4;
+      background: #ffffff;
+      padding: 18px 24px;
+      border-radius: 14px;
+      border-left: 7px solid #f97316;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      transition: transform 0.3s ease;
+    }
+
+    .logo-overlay:hover {
+      transform: translateY(-3px);
+    }
+
+    .logo-overlay img {
+      height: 62px;
+      width: auto;
+      display: block;
+    }
+
+    /* Hero Text on Left */
+    .banner-text {
+      position: absolute;
+      bottom: 92px;
+      left: 38px;
+      z-index: 4;
+      max-width: 450px;
+      color: #ffffff;
+    }
+
+    .banner-text h2 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .banner-text h2 span {
+      color: #fb923c;
+    }
+
+    .banner-text p {
+      color: #e2e8f0;
+      font-size: 1.02rem;
+      line-height: 1.6;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 850px) {
+      .header-container {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav-links {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+      .hero-banner {
+        height: 460px;
+      }
+      .woman-primary {
+        width: 100%;
+        right: -20px;
+      }
+      .woman-ghost {
+        display: none;
+      }
+      .banner-text h2 {
+        font-size: 1.7rem;
+      }
+    }
+
+.hero-marquee-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(15, 23, 42, 0.82);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid rgba(56, 229, 111, 0.45);
+  padding: 0.75rem 0;
+  overflow: hidden;
+  display: flex;
+  z-index: 3;
+}
+
+.hero-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: heroTicker 24s linear infinite;
+}
+
+.hero-marquee-bar:hover .hero-marquee-track {
+  animation-play-state: paused;
+}
+
+.hero-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #f8fafc;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  padding: 0 2rem;
+  white-space: nowrap;
+}
+
+.hero-marquee-dot {
+  width: 8px;
+  height: 8px;
+  background: #38E56F;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #38E56F;
+}
+
+@keyframes heroTicker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.light-wave-banner {
+  position: relative;
+  width: 100%;
+  background: radial-gradient(circle at 50% 50%, #f0f9ff 0%, #ffffff 78%);
+  padding: 6.5rem 1.5rem;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Curved Frame Lines (Top & Bottom) */
+.light-wave-svg {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 110px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.light-wave-svg.top-wave {
+  top: 1.5rem;
+}
+
+.light-wave-svg.bottom-wave {
+  bottom: 1.5rem;
+}
+
+/* Traveling Light Beam Animations */
+.wave-light-beam-top {
+  stroke-dasharray: 260 1300;
+  stroke-dashoffset: 1560;
+  animation: moveBeamTop 4.8s linear infinite, shiftBeamColor 6s ease-in-out infinite alternate;
+}
+
+.wave-light-beam-bottom {
+  stroke-dasharray: 260 1300;
+  stroke-dashoffset: 0;
+  animation: moveBeamBottom 4.8s linear infinite, shiftBeamColor 6s ease-in-out infinite alternate;
+}
+
+@keyframes moveBeamTop {
+  0% { stroke-dashoffset: 1560; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes moveBeamBottom {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 1560; }
+}
+
+@keyframes shiftBeamColor {
+  0% {
+    stroke: #0284c7;
+    filter: drop-shadow(0 0 6px rgba(2, 132, 199, 0.75));
+  }
+  50% {
+    stroke: #38E56F;
+    filter: drop-shadow(0 0 8px rgba(56, 229, 111, 0.85));
+  }
+  100% {
+    stroke: #6366f1;
+    filter: drop-shadow(0 0 7px rgba(99, 102, 241, 0.75));
+  }
+}
+
+/* Centered Content Block */
+.light-wave-content {
+  position: relative;
+  z-index: 2;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.light-wave-eyebrow {
+  display: inline-block;
+  background: #e0f2fe;
+  color: #0f4c81;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 0.35rem 0.95rem;
+  border-radius: 50px;
+  margin-bottom: 1rem;
+}
+
+.light-wave-content h2 {
+  font-size: 2.75rem;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.5px;
+  margin-bottom: 1.15rem;
+}
+
+.light-wave-content p {
+  font-size: 1.05rem;
+  color: #475569;
+  line-height: 1.75;
+  margin-bottom: 2.1rem;
+  font-weight: 400;
+}
+
+/* Pill Button on White Background */
+.light-wave-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.75rem 0.65rem 1.55rem;
+  border: 1.5px solid #0f4c81;
+  border-radius: 50px;
+  background: #ffffff;
+  color: #0f4c81;
+  text-decoration: none;
+  font-size: 0.98rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(15, 76, 129, 0.10);
+  transition: background 0.3s ease, color 0.3s ease, transform 0.25s ease, box-shadow 0.3s ease;
+}
+
+.light-wave-btn:hover {
+  background: #0f4c81;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(15, 76, 129, 0.22);
+}
+
+.light-wave-btn-arrow {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #0f4c81;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  font-weight: 800;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.25s ease;
+}
+
+.light-wave-btn:hover .light-wave-btn-arrow {
+  background: #38E56F;
+  color: #0f172a;
+  transform: translateX(3px);
+}
+
+@media (max-width: 640px) {
+  .light-wave-banner {
+    padding: 5rem 1.25rem;
+  }
+  .light-wave-content h2 {
+    font-size: 2rem;
+  }
+  .light-wave-content p {
+    font-size: 0.95rem;
+  }
+}
+
+/* Full-Page Width Transparent Container Box */
+.full-transparent-box {
+  position: relative;
+  width: 96%;
+  max-width: 1420px;
+  min-height: 620px;
+  margin: 2.5rem auto;
+  padding: 3.5rem 2rem;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(125, 211, 252, 0.35);
+  border-radius: 24px;
+  box-shadow: 0 24px 55px rgba(5, 11, 26, 0.25),
+              inset 0 0 40px rgba(56, 189, 248, 0.08);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.transparent-box-header {
+  text-align: center;
+  position: relative;
+  z-index: 12;
+  margin-bottom: 1.05rem;
+}
+
+.transparent-box-header h2 {
+  font-size: 2.5rem;
+  color: #00CED1;
+  margin-bottom: 0.35rem;
+}
+
+
+/* 16-Circle Constellation Arena */
+.circles-constellation {
+  position: relative;
+  width: 100%;
+  height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Decorative Multi-Round Orbital Rings */
+.box-orbit-ring {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.box-orbit-1 {
+  width: 440px;
+  height: 440px;
+  border: 1.5px dashed rgba(56, 229, 111, 0.32);
+  animation: spinOrbitBox 40s linear infinite;
+}
+
+.box-orbit-2 {
+  width: 820px;
+  height: 820px;
+  border: 1px dashed rgba(125, 211, 252, 0.22);
+  animation: spinOrbitBoxReverse 55s linear infinite;
+}
+
+.box-orbit-3 {
+  width: 1180px;
+  height: 1180px;
+  border: 1px solid rgba(56, 189, 248, 0.14);
+}
+
+@keyframes spinOrbitBox {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes spinOrbitBoxReverse {
+  0% { transform: rotate(360deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* Shared Info Circle Styling */
+.constellation-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, rgba(15, 76, 129, 0.92), rgba(15, 23, 42, 0.96));
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(125, 211, 252, 0.55);
+  box-shadow: 0 14px 32px rgba(5, 11, 26, 0.45),
+              inset 0 0 20px rgba(56, 189, 248, 0.16);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #ffffff;
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.3s ease,
+              box-shadow 0.35s ease;
+}
+
+.constellation-circle:hover {
+  transform: scale(1.13) translateY(-6px) !important;
+  border-color: #38E56F;
+  box-shadow: 0 22px 46px rgba(56, 229, 111, 0.38),
+              inset 0 0 28px rgba(56, 229, 111, 0.28);
+  z-index: 25;
+  animation-play-state: paused;
+}
+
+/* --- 3 LARGE CIRCLES --- */
+.c-lg-center {
+  width: 205px;
+  height: 205px;
+  padding: 1.25rem;
+  border-color: #38E56F;
+  z-index: 8;
+  animation: floatBubble 5.2s ease-in-out infinite;
+}
+.c-lg-center strong { font-size: 2.2rem; color: #38E56F; line-height: 1.1; }
+.c-lg-center span { font-size: 0.85rem; color: #e2e8f0; font-weight: 600; margin-top: 0.35rem; }
+
+.c-lg-left {
+  width: 175px;
+  height: 175px;
+  left: 14%;
+  top: 32%;
+  padding: 1.1rem;
+  border-color: #7dd3fc;
+  z-index: 7;
+  animation: floatBubble 5.8s ease-in-out infinite reverse;
+}
+.c-lg-left strong { font-size: 1.85rem; color: #7dd3fc; line-height: 1.1; }
+.c-lg-left span { font-size: 0.8rem; color: #e2e8f0; font-weight: 600; margin-top: 0.3rem; }
+
+.c-lg-right {
+  width: 175px;
+  height: 175px;
+  right: 14%;
+  top: 32%;
+  padding: 1.1rem;
+  border-color: #38E56F;
+  z-index: 7;
+  animation: floatBubble 5.5s ease-in-out infinite 0.5s;
+}
+.c-lg-right strong { font-size: 1.85rem; color: #38E56F; line-height: 1.1; }
+.c-lg-right span { font-size: 0.8rem; color: #e2e8f0; font-weight: 600; margin-top: 0.3rem; }
+
+/* --- 6 MEDIUM CIRCLES --- */
+.c-md-1 {
+  width: 138px;
+  height: 138px;
+  left: 28%;
+  top: 6%;
+  padding: 0.85rem;
+  z-index: 6;
+  animation: floatBubble 6s ease-in-out infinite 0.2s;
+}
+.c-md-1 strong { font-size: 1.35rem; color: #7dd3fc; }
+.c-md-1 span { font-size: 0.74rem; color: #cbd5e1; margin-top: 0.2rem; }
+
+.c-md-2 {
+  width: 138px;
+  height: 138px;
+  right: 28%;
+  top: 6%;
+  padding: 0.85rem;
+  z-index: 6;
+  animation: floatBubble 5.7s ease-in-out infinite 0.8s;
+}
+.c-md-2 strong { font-size: 1.35rem; color: #38E56F; }
+.c-md-2 span { font-size: 0.74rem; color: #cbd5e1; margin-top: 0.2rem; }
+
+.c-md-3 {
+  width: 134px;
+  height: 134px;
+  left: 28%;
+  bottom: 6%;
+  padding: 0.85rem;
+  z-index: 6;
+  animation: floatBubble 6.2s ease-in-out infinite 1s;
+}
+.c-md-3 strong { font-size: 1.3rem; color: #ffffff; }
+.c-md-3 span { font-size: 0.72rem; color: #7dd3fc; margin-top: 0.2rem; }
+
+.c-md-4 {
+  width: 134px;
+  height: 134px;
+  right: 28%;
+  bottom: 6%;
+  padding: 0.85rem;
+  z-index: 6;
+  animation: floatBubble 5.9s ease-in-out infinite 0.4s;
+}
+.c-md-4 strong { font-size: 1.3rem; color: #7dd3fc; }
+.c-md-4 span { font-size: 0.72rem; color: #cbd5e1; margin-top: 0.2rem; }
+
+.c-md-5 {
+  width: 126px;
+  height: 126px;
+  left: 3%;
+  top: 12%;
+  padding: 0.75rem;
+  z-index: 5;
+  animation: floatBubble 5.4s ease-in-out infinite 0.6s;
+}
+.c-md-5 strong { font-size: 1.2rem; color: #38E56F; }
+.c-md-5 span { font-size: 0.7rem; color: #e2e8f0; margin-top: 0.2rem; }
+
+.c-md-6 {
+  width: 126px;
+  height: 126px;
+  right: 3%;
+  top: 12%;
+  padding: 0.75rem;
+  z-index: 5;
+  animation: floatBubble 5.6s ease-in-out infinite 1.2s;
+}
+.c-md-6 strong { font-size: 1.2rem; color: #7dd3fc; }
+.c-md-6 span { font-size: 0.7rem; color: #e2e8f0; margin-top: 0.2rem; }
+
+/* --- 7 SMALL CIRCLES --- */
+.c-sm-1 {
+  width: 96px;
+  height: 96px;
+  left: 3%;
+  bottom: 14%;
+  padding: 0.5rem;
+  z-index: 4;
+  animation: floatBubble 4.8s ease-in-out infinite 0.3s;
+}
+.c-sm-1 strong { font-size: 0.95rem; color: #ffffff; }
+.c-sm-1 span { font-size: 0.64rem; color: #38E56F; }
+
+.c-sm-2 {
+  width: 96px;
+  height: 96px;
+  right: 3%;
+  bottom: 14%;
+  padding: 0.5rem;
+  z-index: 4;
+  animation: floatBubble 5s ease-in-out infinite 0.9s;
+}
+.c-sm-2 strong { font-size: 0.95rem; color: #38E56F; }
+.c-sm-2 span { font-size: 0.64rem; color: #cbd5e1; }
+
+.c-sm-3 {
+  width: 90px;
+  height: 90px;
+  left: 46.8%;
+  top: 2%;
+  padding: 0.45rem;
+  z-index: 4;
+  animation: floatBubble 4.5s ease-in-out infinite 1.1s;
+}
+.c-sm-3 strong { font-size: 0.92rem; color: #7dd3fc; }
+.c-sm-3 span { font-size: 0.62rem; color: #e2e8f0; }
+
+.c-sm-4 {
+  width: 90px;
+  height: 90px;
+  left: 46.8%;
+  bottom: 2%;
+  padding: 0.45rem;
+  z-index: 4;
+  animation: floatBubble 4.7s ease-in-out infinite 0.5s;
+}
+.c-sm-4 strong { font-size: 0.92rem; color: #38E56F; }
+.c-sm-4 span { font-size: 0.62rem; color: #e2e8f0; }
+
+.c-sm-5 {
+  width: 86px;
+  height: 86px;
+  left: 17%;
+  top: 4%;
+  padding: 0.45rem;
+  z-index: 3;
+  animation: floatBubble 4.6s ease-in-out infinite 0.7s;
+}
+.c-sm-5 strong { font-size: 0.88rem; color: #ffffff; }
+.c-sm-5 span { font-size: 0.6rem; color: #7dd3fc; }
+
+.c-sm-6 {
+  width: 86px;
+  height: 86px;
+  right: 17%;
+  top: 4%;
+  padding: 0.45rem;
+  z-index: 3;
+  animation: floatBubble 4.9s ease-in-out infinite 0.2s;
+}
+.c-sm-6 strong { font-size: 0.88rem; color: #38E56F; }
+.c-sm-6 span { font-size: 0.6rem; color: #cbd5e1; }
+
+.c-sm-7 {
+  width: 88px;
+  height: 88px;
+  left: 17%;
+  bottom: 4%;
+  padding: 0.45rem;
+  z-index: 3;
+  animation: floatBubble 5.1s ease-in-out infinite 1.3s;
+}
+.c-sm-7 strong { font-size: 0.88rem; color: #7dd3fc; }
+.c-sm-7 span { font-size: 0.6rem; color: #e2e8f0; }
+
+/* Glowing Micro Particles */
+.glow-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: #38E56F;
+  box-shadow: 0 0 12px #38E56F;
+  pointer-events: none;
+}
+.gp-1 { width: 12px; height: 12px; top: 24%; left: 39%; }
+.gp-2 { width: 10px; height: 10px; bottom: 24%; left: 39%; background: #38bdf8; box-shadow: 0 0 12px #38bdf8; }
+.gp-3 { width: 14px; height: 14px; top: 24%; right: 39%; }
+.gp-4 { width: 10px; height: 10px; bottom: 24%; right: 39%; background: #38bdf8; box-shadow: 0 0 12px #38bdf8; }
+.gp-5 { width: 11px; height: 11px; top: 50%; left: 10%; }
+.gp-6 { width: 11px; height: 11px; top: 50%; right: 10%; background: #38bdf8; box-shadow: 0 0 12px #38bdf8; }
+.gp-7 { width: 10px; height: 10px; bottom: 6%; right: 18%; }
+
+@keyframes floatBubble {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-9px); }
+}
+
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 2rem; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Horizontal Row Header -->
+  <header class="top-header">
+    <div class="header-container">
+      <h2>Ortus Talent Solutions</h2>
+      <nav class="nav-links" id="mainNav">
+        <a id="nav-dashboard" href="dashboard" onclick="switchPage('dashboard'); return false;" class="active">Dashboard</a>
+        <a id="nav-career" href="career" onclick="switchPage('career'); return false;">Careers</a>
+        <a id="nav-service" href="service" onclick="switchPage('service'); return false;">Services</a>
+        <a id="nav-contact" href="contact" onclick="switchPage('contact'); return false;">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+
+    <!-- Hero Banner with Dual Layered Portrait -->
+  <main id="page-dashboard" class="page-view active-page">
+    <section class="hero-banner">
+      <div class="glow-accent"></div>
+
+      <!-- 1. Secondary Half-Faded Echo Image -->
+      <img 
+        src="C:\Users\manoj\OneDrive\Desktop\Project\Gallary\portrait-of-a-young-indian-business-woman-smiling-with-arms-crossed-over-grey-background-free-photo.jpeg" 
+        alt="" 
+        aria-hidden="true"
+        class="woman-ghost" 
+      />
+
+      <!-- 2. Primary Crisp Portrait (Shifted Right) -->
+      <img 
+        src="C:\Users\manoj\OneDrive\Desktop\Project\Gallary\portrait-of-a-young-indian-business-woman-smiling-with-arms-crossed-over-grey-background-free-photo.jpeg" 
+        alt="Professional Woman" 
+        class="woman-primary" 
+      />
+
+      <!-- 3. Exact Ortus Solutions Logo Card -->
+      <div class="logo-overlay">
+        <img src="C:\Users\manoj\OneDrive\Desktop\Project\Gallary\IMG-20261207-WA0011.jpg" alt="Ortus Solutions Logo" />
+      </div>
+
+      <!-- 4. High-Contrast Hero Typography -->
+      <div class="banner-text">
+        <h2>Empowering <span>Talent</span> &amp; Business Growth</h2>
+        <p>Manage your hiring pipelines, specialized services, and client domains seamlessly from one unified workspace.</p>
+      </div>
+    </section>
+
+ <div class="hero-marquee-bar">
+    <div class="hero-marquee-track">
+      <!-- Track Set 1 -->
+      <span class="hero-marquee-item"><span class="hero-marquee-dot"></span> Consulting &amp; Advisory</span>
+      <span class="hero-marquee-item"><span class="hero-marquee-dot"></span> Software &amp; IT</span>
+      <span class="hero-marquee-item"><span class="hero-marquee-dot"></span> BPO &amp; BPM</span>
+      <span class="hero-marquee-item"><span class="hero-marquee-dot"></span> Talent development</span>
+      <span class="hero-marquee-item"><span class="hero-marquee-dot"></span> Business &amp; Digital skills</span>
+      <span class="hero-marquee-item"><span class="hero-marquee-dot"></span> Career readiness</span>
+
+      <!-- Duplicate Set for Seamless Infinite Loop -->
+      <span class="hero-marquee-item"><span class="hero-marquee-dot"></span> Consulting &amp; Advisory</span>
+      <span class="hero-marquee-item"><span class="hero-marquee-dot"></span> Software &amp; IT</span>
+      <span class="hero-marquee-item"><span class="hero-marquee-dot"></span> BPO &amp; BPM</span>
+      <span class="hero-marquee-item"><span class="hero-marquee-dot"></span> Talent development</span>
+      <span class="hero-marquee-item"><span class="hero-marquee-dot"></span> Business &amp; Digital skills</span>
+      <span class="hero-marquee-item"><span class="hero-marquee-dot"></span> Career readiness</span>
+     </div>
+  </div>
+
+<section class="light-wave-banner">
+<!-- Top Curved Line + Traveling Light Beam -->
+  <svg class="light-wave-svg top-wave" viewBox="0 0 1440 110" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="lightBaseGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#cbd5e1" stop-opacity="0.25" />
+        <stop offset="25%" stop-color="#0284c7" stop-opacity="0.45" />
+        <stop offset="50%" stop-color="#0f4c81" stop-opacity="0.65" />
+        <stop offset="75%" stop-color="#0284c7" stop-opacity="0.45" />
+        <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0.25" />
+      </linearGradient>
+    </defs>
+
+    <!-- Steady Base Track -->
+    <path
+      d="M 0,88 L 280,88 C 360,88 395,18 485,18 L 955,18 C 1045,18 1080,88 1160,88 L 1440,88"
+      fill="none"
+      stroke="url(#lightBaseGrad)"
+      stroke-width="2"
+    />
+
+    <!-- Animated Glowing Color-Changing Light Pulse -->
+    <path
+      class="wave-light-beam-top"
+      d="M 0,88 L 280,88 C 360,88 395,18 485,18 L 955,18 C 1045,18 1080,88 1160,88 L 1440,88"
+      fill="none"
+      stroke-width="3.5"
+      stroke-linecap="round"
+    />
+  </svg>
+
+  <!-- Centered Heading, Description & Pill Button -->
+  <div class="light-wave-content">
+    <span class="light-wave-eyebrow">About US</span>
+    <h2>Campus to Corporate Excellence</h2>
+    <p><b>Ortus Solutions</b> supports institutions, students and employers through an integrated model of consulting, training and talent enablement.
+    </p>
+
+<h3>Be a Game Changer</h3>
+  </div>
+
+  <!-- Bottom Curved Line + Reverse Traveling Light Beam -->
+  <svg class="light-wave-svg bottom-wave" viewBox="0 0 1440 110" preserveAspectRatio="none">
+    <!-- Steady Base Track -->
+    <path
+      d="M 0,22 L 280,22 C 360,22 395,92 485,92 L 955,92 C 1045,92 1080,22 1160,22 L 1440,22"
+      fill="none"
+      stroke="url(#lightBaseGrad)"
+      stroke-width="2"
+    />
+
+    <!-- Animated Glowing Color-Changing Light Pulse -->
+    <path
+      class="wave-light-beam-bottom"
+      d="M 0,22 L 280,22 C 360,22 395,92 485,92 L 955,92 C 1045,92 1080,22 1160,22 L 1440,22"
+      fill="none"
+      stroke-width="3.5"
+      stroke-linecap="round"
+    />
+  </svg>
+</section>
+
+
+<section data-bg="#ffffff" data-accent="#7c5cff" data-glow="#00d4ff" style="position: relative; overflow: hidden; padding: 96px 24px; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a; background: radial-gradient(circle at 15% 20%, rgba(124, 92, 255, 0.12), transparent 45%), radial-gradient(circle at 85% 30%, rgba(0, 212, 255, 0.12), transparent 45%), #ffffff;">
+  <div style="max-width: 1120px; margin: 0 auto;">
+
+    <div style="font-size: clamp(34px, 4.5vw, 56px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; max-width: 18ch; margin-bottom: 16px;">
+    <span style="background: linear-gradient(90deg, #0f172a 10%, #0284c7 60%, #7c5cff 100%); -webkit-background-clip: text; background-clip: text; color: transparent;">Built to make visitors stop and stare</span>
+    </div>
+
+    <div style="color: #475569; font-size: 17px; line-height: 1.5; max-width: 54ch; margin-bottom: 48px;">
+      Crisp typography, subtle ambient light, and interactive cards that react smoothly to your cursor without slowing down the page.
+    </div>
+
+    <div data-cols="3" data-gap="20px" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+      <div data-glow-color="rgba(124, 92, 255, 0.14)" style="position: relative; background: #ffffff; border: 1px solid rgba(15, 23, 42, 0.1); border-radius: 20px; padding: 28px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04); transition: transform 0.25s ease, border-color 0.25s ease;">
+        <div style="width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 20px; margin-bottom: 20px; background: linear-gradient(135deg, rgba(124, 92, 255, 0.14), rgba(0, 212, 255, 0.14)); border: 1px solid rgba(15, 23, 42, 0.08);">⚡</div>
+        <div style="font-size: 19px; font-weight: 600; margin-bottom: 8px; letter-spacing: -0.015em;">Zero Heavy Dependencies</div>
+        <div style="color: #475569; font-size: 15px; line-height: 1.5;">Pure semantic HTML and inline-styled divs with a tiny snippet of vanilla JavaScript for smooth interaction.</div>
+      </div>
+
+      <div data-glow-color="rgba(0, 212, 255, 0.14)" style="position: relative; background: #ffffff; border: 1px solid rgba(15, 23, 42, 0.1); border-radius: 20px; padding: 28px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04); transition: transform 0.25s ease, border-color 0.25s ease;">
+        <div style="width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 20px; margin-bottom: 20px; background: linear-gradient(135deg, rgba(124, 92, 255, 0.14), rgba(0, 212, 255, 0.14)); border: 1px solid rgba(15, 23, 42, 0.08);">✦</div>
+        <div style="font-size: 19px; font-weight: 600; margin-bottom: 8px; letter-spacing: -0.015em;">Cursor Spotlight</div>
+        <div style="color: #475569; font-size: 15px; line-height: 1.5;">A soft radial glow follows the pointer across each div card to give depth without visual clutter.</div>
+      </div>
+
+      <div data-glow-color="rgba(124, 92, 255, 0.14)" style="position: relative; background: #ffffff; border: 1px solid rgba(15, 23, 42, 0.1); border-radius: 20px; padding: 28px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04); transition: transform 0.25s ease, border-color 0.25s ease;">
+        <div style="width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 20px; margin-bottom: 20px; background: linear-gradient(135deg, rgba(124, 92, 255, 0.14), rgba(0, 212, 255, 0.14)); border: 1px solid rgba(15, 23, 42, 0.08);">📱</div>
+        <div style="font-size: 19px; font-weight: 600; margin-bottom: 8px; letter-spacing: -0.015em;">Fluid Responsiveness</div>
+        <div style="color: #475569; font-size: 15px; line-height: 1.5;">Adapts cleanly from wide desktop monitors down to compact mobile screens automatically.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sec = document.currentScript.parentElement;
+      const grid = sec.querySelector("[data-cols]");
+      if (grid && grid.dataset.gap) grid.style.gap = grid.dataset.gap;
+      if (grid && grid.dataset.cols) grid.style.gridTemplateColumns = `repeat(auto-fit, minmax(280px, 1fr))`;
+
+      const cards = Array.from(grid ? grid.children : []);
+      cards.forEach((card) => {
+        const glow = card.dataset.glowColor || "rgba(124, 92, 255, 0.14)";
+        const baseBg = card.style.background;
+        card.addEventListener("pointerenter", () => {
+          card.style.transform = "translateY(-4px)";
+          card.style.borderColor = "rgba(15, 23, 42, 0.22)";
+        });
+        card.addEventListener("pointermove", (e) => {
+          const r = card.getBoundingClientRect();
+          const x = Math.round(e.clientX - r.left);
+          const y = Math.round(e.clientY - r.top);
+          card.style.background = `radial-gradient(320px circle at ${x}px ${y}px, ${glow}, transparent 70%), ${baseBg}`;
+        });
+        card.addEventListener("pointerleave", () => {
+          card.style.transform = "translateY(0)";
+          card.style.borderColor = "rgba(15, 23, 42, 0.1)";
+          card.style.background = baseBg;
+        });
+      });
+    })();
+  </script>
+</section>
+
+
+<section style="background-color: #ffffff; width: 100%; padding: 4rem 1.5rem;">
+  <div style="max-width: 1080px; margin: 0 auto;">
+
+    <!-- Main Flex Row: Change "gap: 64px;" below to any number (e.g., 20px to decrease, 100px to increase) -->
+    <div id="splitRow" style="
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 64px;">
+
+      <!-- Left Side: Words Section -->
+      <div style="flex: 1 1 420px; text-align: left;">
+        <h2 style="font-size: 2rem; color: #0f4c81; margin-bottom: 1.5rem; line-height: 1.25;">
+          WHY CAMPUS-TO-CORPORATE
+        </h2>
+
+      <span
+        style="box-sizing: border-box; position: relative; display: inline-block; color: #0b2256; font-weight: 700; cursor: pointer; border-bottom: 1.5px solid rgba(249, 115, 22, 0.55); transition: color 0.3s ease, border-color 0.3s ease; transform-style: preserve-3d;"
+        onmouseenter="this.parentElement.parentElement.style.color='#94a3b8'; this.style.color='#f97316'; this.style.borderBottomColor='#f97316'; const c=this.children[0]; c.style.opacity='1'; c.style.visibility='visible'; c.style.filter='blur(0px) brightness(1)'; c.style.transform='translateX(-50%) translateY(0px) rotateX(0deg) scale(1)'; c.children[0].style.left='160%'; c.children[1].style.transform='translateY(0)'; c.children[1].style.opacity='1'; c.children[2].style.transform='translateY(0)'; c.children[2].style.opacity='1'; c.children[3].style.transform='translateY(0)'; c.children[3].style.opacity='1'; c.children[4].style.width='100%';"
+        onmouseleave="this.parentElement.parentElement.style.color='#334155'; this.style.color='#0b2256'; this.style.borderBottomColor='rgba(249, 115, 22, 0.55)'; const c=this.children[0]; c.style.opacity='0'; c.style.visibility='hidden'; c.style.filter='blur(10px) brightness(0.7)'; c.style.transform='translateX(-50%) translateY(24px) rotateX(22deg) scale(0.86)'; c.children[0].style.left='-120%'; c.children[1].style.transform='translateY(10px)'; c.children[1].style.opacity='0'; c.children[2].style.transform='translateY(12px)'; c.children[2].style.opacity='0'; c.children[3].style.transform='translateY(14px)'; c.children[3].style.opacity='0'; c.children[4].style.width='0%';"
+      >
+        ✤ ACADEMIC FOUNDATION
+        <span style="box-sizing: border-box; position: absolute; bottom: calc(100% + 18px); left: 50%; width: 350px; padding: 24px; border-radius: 20px; background: radial-gradient(circle at top right, #163b8c 0%, #061436 65%, #03091a 100%); color: #ffffff; text-align: left; z-index: 999; pointer-events: none; overflow: hidden; border: 1px solid rgba(251, 146, 60, 0.5); box-shadow: 0 30px 60px -12px rgba(4, 13, 33, 0.65), 0 0 35px rgba(249, 115, 22, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.25); opacity: 0; visibility: hidden; filter: blur(10px) brightness(0.7); transform: translateX(-50%) translateY(24px) rotateX(22deg) scale(0.86); transform-origin: bottom center; transition: opacity 0.48s cubic-bezier(0.16, 1, 0.3, 1), transform 0.52s cubic-bezier(0.16, 1, 0.3, 1), filter 0.45s ease, visibility 0.48s;">
+          <span style="position: absolute; top: 0; left: -120%; width: 70%; height: 100%; background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.2) 50%, transparent 80%); transform: skewX(-25deg); transition: left 0.75s ease;"></span>
+          <h4 style="box-sizing: border-box; margin: 0 0 8px 0; font-size: 1.25rem; font-weight: 800; line-height: 1.25; background: linear-gradient(90deg, #ffffff, #bae6fd); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; transform: translateY(12px); opacity: 0; transition: all 0.42s ease 0.14s;">Academic Foundation</h4>
+          <p style="box-sizing: border-box; margin: 0; font-size: 0.9rem; line-height: 1.55; color: #cbd5e1; font-weight: 400; transform: translateY(14px); opacity: 0; transition: all 0.44s ease 0.2s;">Deep subject knowledge, conceptual clarity, and rapid learning agility tailored for modern industries.</p>
+          <div style="box-sizing: border-box; height: 3px; width: 0%; background: linear-gradient(90deg, #38bdf8, #f97316); border-radius: 4px; margin-top: 14px; transition: width 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.18s;"></div>
+        </span>
+      </span>      <br>      <br>
+
+        <p style="font-size: 1rem; color: #475569; line-height: 1.7; margin-bottom: 1.5rem;">
+          Subject knowledge, conceptual understanding &amp; learning agility.
+        </p>
+
+      <span
+        style="box-sizing: border-box; position: relative; display: inline-block; color: #0b2256; font-weight: 700; cursor: pointer; border-bottom: 1.5px solid rgba(249, 115, 22, 0.55); transition: color 0.3s ease, border-color 0.3s ease; transform-style: preserve-3d;"
+        onmouseenter="this.parentElement.parentElement.style.color='#94a3b8'; this.style.color='#f97316'; this.style.borderBottomColor='#f97316'; const c=this.children[0]; c.style.opacity='1'; c.style.visibility='visible'; c.style.filter='blur(0px) brightness(1)'; c.style.transform='translateX(-50%) translateY(0px) rotateX(0deg) scale(1)'; c.children[0].style.left='160%'; c.children[1].style.transform='translateY(0)'; c.children[1].style.opacity='1'; c.children[2].style.transform='translateY(0)'; c.children[2].style.opacity='1'; c.children[3].style.transform='translateY(0)'; c.children[3].style.opacity='1'; c.children[4].style.width='100%';"
+        onmouseleave="this.parentElement.parentElement.style.color='#334155'; this.style.color='#0b2256'; this.style.borderBottomColor='rgba(249, 115, 22, 0.55)'; const c=this.children[0]; c.style.opacity='0'; c.style.visibility='hidden'; c.style.filter='blur(10px) brightness(0.7)'; c.style.transform='translateX(-50%) translateY(24px) rotateX(22deg) scale(0.86)'; c.children[0].style.left='-120%'; c.children[1].style.transform='translateY(10px)'; c.children[1].style.opacity='0'; c.children[2].style.transform='translateY(12px)'; c.children[2].style.opacity='0'; c.children[3].style.transform='translateY(14px)'; c.children[3].style.opacity='0'; c.children[4].style.width='0%';"
+      >
+        ✤ WORKPLACE EXPECTATIONS
+        <span style="box-sizing: border-box; position: absolute; bottom: calc(100% + 18px); left: 50%; width: 350px; padding: 24px; border-radius: 20px; background: radial-gradient(circle at top right, #163b8c 0%, #061436 65%, #03091a 100%); color: #ffffff; text-align: left; z-index: 999; pointer-events: none; overflow: hidden; border: 1px solid rgba(251, 146, 60, 0.5); box-shadow: 0 30px 60px -12px rgba(4, 13, 33, 0.65), 0 0 35px rgba(249, 115, 22, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.25); opacity: 0; visibility: hidden; filter: blur(10px) brightness(0.7); transform: translateX(-50%) translateY(24px) rotateX(22deg) scale(0.86); transform-origin: bottom center; transition: opacity 0.48s cubic-bezier(0.16, 1, 0.3, 1), transform 0.52s cubic-bezier(0.16, 1, 0.3, 1), filter 0.45s ease, visibility 0.48s;">
+          <span style="position: absolute; top: 0; left: -120%; width: 70%; height: 100%; background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.2) 50%, transparent 80%); transform: skewX(-25deg); transition: left 0.75s ease;"></span>
+          <h4 style="box-sizing: border-box; margin: 0 0 8px 0; font-size: 1.25rem; font-weight: 800; line-height: 1.25; background: linear-gradient(90deg, #ffffff, #bae6fd); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; transform: translateY(12px); opacity: 0; transition: all 0.42s ease 0.14s;">Academic Foundation</h4>
+          <p style="box-sizing: border-box; margin: 0; font-size: 0.9rem; line-height: 1.55; color: #cbd5e1; font-weight: 400; transform: translateY(14px); opacity: 0; transition: all 0.44s ease 0.2s;">Deep subject knowledge, conceptual clarity, and rapid learning agility tailored for modern industries.</p>
+          <div style="box-sizing: border-box; height: 3px; width: 0%; background: linear-gradient(90deg, #38bdf8, #f97316); border-radius: 4px; margin-top: 14px; transition: width 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.18s;"></div>
+        </span>
+      </span>      <br>      <br>
+
+        <p style="font-size: 1rem; color: #475569; line-height: 1.7; margin-bottom: 1.5rem;">
+          Communication and collaboration, business tools &amp; processes, ownership, quality &amp; deadlines.
+        </p>
+
+      <span
+        style="box-sizing: border-box; position: relative; display: inline-block; color: #0b2256; font-weight: 700; cursor: pointer; border-bottom: 1.5px solid rgba(249, 115, 22, 0.55); transition: color 0.3s ease, border-color 0.3s ease; transform-style: preserve-3d;"
+        onmouseenter="this.parentElement.parentElement.style.color='#94a3b8'; this.style.color='#f97316'; this.style.borderBottomColor='#f97316'; const c=this.children[0]; c.style.opacity='1'; c.style.visibility='visible'; c.style.filter='blur(0px) brightness(1)'; c.style.transform='translateX(-50%) translateY(0px) rotateX(0deg) scale(1)'; c.children[0].style.left='160%'; c.children[1].style.transform='translateY(0)'; c.children[1].style.opacity='1'; c.children[2].style.transform='translateY(0)'; c.children[2].style.opacity='1'; c.children[3].style.transform='translateY(0)'; c.children[3].style.opacity='1'; c.children[4].style.width='100%';"
+        onmouseleave="this.parentElement.parentElement.style.color='#334155'; this.style.color='#0b2256'; this.style.borderBottomColor='rgba(249, 115, 22, 0.55)'; const c=this.children[0]; c.style.opacity='0'; c.style.visibility='hidden'; c.style.filter='blur(10px) brightness(0.7)'; c.style.transform='translateX(-50%) translateY(24px) rotateX(22deg) scale(0.86)'; c.children[0].style.left='-120%'; c.children[1].style.transform='translateY(10px)'; c.children[1].style.opacity='0'; c.children[2].style.transform='translateY(12px)'; c.children[2].style.opacity='0'; c.children[3].style.transform='translateY(14px)'; c.children[3].style.opacity='0'; c.children[4].style.width='0%';"
+      >
+        ✤ THE ORTUS TALENT BRIDGE
+        <span style="box-sizing: border-box; position: absolute; bottom: calc(100% + 18px); left: 50%; width: 350px; padding: 24px; border-radius: 20px; background: radial-gradient(circle at top right, #163b8c 0%, #061436 65%, #03091a 100%); color: #ffffff; text-align: left; z-index: 999; pointer-events: none; overflow: hidden; border: 1px solid rgba(251, 146, 60, 0.5); box-shadow: 0 30px 60px -12px rgba(4, 13, 33, 0.65), 0 0 35px rgba(249, 115, 22, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.25); opacity: 0; visibility: hidden; filter: blur(10px) brightness(0.7); transform: translateX(-50%) translateY(24px) rotateX(22deg) scale(0.86); transform-origin: bottom center; transition: opacity 0.48s cubic-bezier(0.16, 1, 0.3, 1), transform 0.52s cubic-bezier(0.16, 1, 0.3, 1), filter 0.45s ease, visibility 0.48s;">
+          <span style="position: absolute; top: 0; left: -120%; width: 70%; height: 100%; background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.2) 50%, transparent 80%); transform: skewX(-25deg); transition: left 0.75s ease;"></span>
+          <h4 style="box-sizing: border-box; margin: 0 0 8px 0; font-size: 1.25rem; font-weight: 800; line-height: 1.25; background: linear-gradient(90deg, #ffffff, #bae6fd); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; transform: translateY(12px); opacity: 0; transition: all 0.42s ease 0.14s;">Academic Foundation</h4>
+          <p style="box-sizing: border-box; margin: 0; font-size: 0.9rem; line-height: 1.55; color: #cbd5e1; font-weight: 400; transform: translateY(14px); opacity: 0; transition: all 0.44s ease 0.2s;">Deep subject knowledge, conceptual clarity, and rapid learning agility tailored for modern industries.</p>
+          <div style="box-sizing: border-box; height: 3px; width: 0%; background: linear-gradient(90deg, #38bdf8, #f97316); border-radius: 4px; margin-top: 14px; transition: width 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.18s;"></div>
+        </span>
+      </span>      <br>      <br>
+
+        <p style="font-size: 1rem; color: #475569; line-height: 1.7; margin: 0;">
+          Applied projects &amp; simulations, role-based technical skills, professional behaviour &amp; confidence.
+        </p>
+      </div>
+
+      <!-- Right Side: Image Section -->
+      <div style="flex: 1 1 400px; display: flex; justify-content: flex-end;">
+        <img
+          src="C:\Users\manoj\OneDrive\Desktop\Project\Gallary\pexels-shvetsa-6250942.jpg"
+          alt="Campus to Corporate"
+          style="
+            width: 88%;
+            height: 540px;
+            object-fit: cover;
+            display: block;
+            border-radius: 0px;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+          "
+        />
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="full-transparent-box">
+
+  <!-- Optional Header Inside Top of Transparent Box -->
+  <div class="transparent-box-header">
+    <h2>Campus to Corporate Ecosystem</h2>
+  </div>
+
+  <!-- 16 Mixed Large, Medium & Small Circles Inside Transparent Box -->
+  <div class="circles-constellation">
+
+    <!-- Rotating Orbital Background Rings -->
+    <div class="box-orbit-ring box-orbit-1"></div>
+    <div class="box-orbit-ring box-orbit-2"></div>
+    <div class="box-orbit-ring box-orbit-3"></div>
+
+    <!-- Glowing Micro Accent Dots -->
+    <span class="glow-particle gp-1"></span>
+    <span class="glow-particle gp-2"></span>
+    <span class="glow-particle gp-3"></span>
+    <span class="glow-particle gp-4"></span>
+    <span class="glow-particle gp-5"></span>
+    <span class="glow-particle gp-6"></span>
+    <span class="glow-particle gp-7"></span>
+
+    <!-- 3 LARGE CIRCLES -->
+    <div class="constellation-circle c-lg-center">
+      <strong>100%</strong>
+      <span>Industry-Ready Practical Training</span>
+    </div>
+
+    <div class="constellation-circle c-lg-left">
+      <strong>Effective</strong>
+      <span>Coaching Corporate skills</span>
+    </div>
+
+    <div class="constellation-circle c-lg-right">
+      <strong>Strong</strong>
+      <span>Campus Placement Drives</span>
+    </div>
+
+    <!-- 6 MEDIUM CIRCLES -->
+    <div class="constellation-circle c-md-1">
+      <strong>1-on-1</strong>
+      <span>Career Mentorship</span>
+    </div>
+
+    <div class="constellation-circle c-md-2">
+      <strong>95%</strong>
+      <span>Interview Readiness</span>
+    </div>
+
+    <div class="constellation-circle c-md-3">
+      <strong>Real</strong>
+      <span>Capstone Projects</span>
+    </div>
+
+    <div class="constellation-circle c-md-4">
+      <strong>Verified</strong>
+      <span>Skill Certification</span>
+    </div>
+
+    <div class="constellation-circle c-md-5">
+      <strong>Good</strong>
+      <span>Placement offers</span>
+    </div>
+
+    <div class="constellation-circle c-md-6">
+      <strong>Fast</strong>
+      <span>Employer Hiring</span>
+    </div>
+
+    <!-- 7 SMALL CIRCLES -->
+    <div class="constellation-circle c-sm-1">
+      <strong>Soft</strong>
+      <span>Skills</span>
+    </div>
+
+    <div class="constellation-circle c-sm-2">
+      <strong>Mock</strong>
+      <span>Tests</span>
+    </div>
+
+    <div class="constellation-circle c-sm-3">
+      <strong>Live</strong>
+      <span>examples</span>
+    </div>
+
+    <div class="constellation-circle c-sm-4">
+      <strong>Hiring</strong>
+      <span>Connect</span>
+    </div>
+
+    <div class="constellation-circle c-sm-5">
+      <strong>Resume</strong>
+      <span>Review</span>
+    </div>
+
+    <div class="constellation-circle c-sm-6">
+      <strong>Aptitude</strong>
+      <span>Prep</span>
+    </div>
+
+    <div class="constellation-circle c-sm-7">
+      <strong>Group</strong>
+      <span>Tasks</span>
+    </div>
+
+  </div>
+</section>
+
+
+<section data-bg="#ffffff" style="position: relative; padding: 96px 24px; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #09090b; background: #ffffff;">
+  <div style="max-width: 1140px; margin: 0 auto;">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 44px;">
+      <div>
+        <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #71717a; margin-bottom: 10px;">
+          Hover to Activate · Click to Explore
+        </div>
+        <div style="font-size: clamp(32px, 4.4vw, 52px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.06;">
+          Glide across to <span style="color: #09090b; border-bottom: 4px solid #6366f1;">focus &amp; preview</span>
+        </div>
+      </div>
+      <div style="color: #52525b; font-size: 15px; max-width: 36ch; line-height: 1.55;">
+        Move your cursor over any panel to make it active—the remaining panels become visual image frames. Click any panel to open its full detail view.
+      </div>
+    </div>
+
+    <!-- Horizontal Expanding Pillars with Inactive Image Mode -->
+    <div data-pillar-group="true" style="display: flex; flex-wrap: wrap; gap: 16px; min-height: 440px;">
+
+      <!-- Pillar 1 (Starts Active) -->
+      <div data-pillar="true" data-detail-id="view-1" data-accent="#6366f1" data-img-src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcRGMpjlZSPtJF6hnKDoXs_GC9EfypeRzY1gfzM0YFRhMQqRNI7aqtleikp9VcUlmmdGumMYLjgYzjbyTjw" data-img-label="01 · Architecture" role="button" tabindex="0" style="flex: 3 1 320px; position: relative; overflow: hidden; cursor: pointer; background: #ffffff; border: 2px solid #6366f1; border-radius: 28px; padding: 34px; display: flex; flex-direction: column; justify-content: space-between; transition: flex 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease; box-shadow: 0 20px 50px rgba(99, 102, 241, 0.1);">
+        <!-- Image Container Layer (shown when inactive) -->
+        <div data-pillar-img="true" style="position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity 0.35s ease; background: #f4f4f5;">
+          <img src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcRGMpjlZSPtJF6hnKDoXs_GC9EfypeRzY1gfzM0YFRhMQqRNI7aqtleikp9VcUlmmdGumMYLjgYzjbyTjw" alt="Precision Engineering visual" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+          <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9, 9, 11, 0.05) 35%, rgba(9, 9, 11, 0.68) 100%);"></div>
+          <div style="position: absolute; left: 20px; right: 20px; bottom: 20px; display: flex; align-items: center; justify-content: space-between; gap: 10px; color: #ffffff;">
+            <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.04em;">01 · Precision Engineering</div>
+            <div style="font-size: 12px; font-weight: 600; background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(6px); padding: 4px 10px; border-radius: 999px;">Hover</div>
+          </div>
+        </div>
+
+        <!-- Active Content Layer -->
+        <div data-pillar-content="true" style="position: relative; z-index: 2; opacity: 1; transition: opacity 0.28s ease; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;">
+            <div data-pillar-num="true" style="width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-size: 20px; font-weight: 800; background: #6366f1; color: #ffffff;">01</div>
+            <div data-pillar-badge="true" style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #6366f1; background: rgba(99, 102, 241, 0.08); padding: 6px 12px; border-radius: 999px;">Active</div>
+          </div>
+
+          <div>
+            <div style="font-size: 26px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 12px;">
+              Precision Engineering
+            </div>
+            <div style="color: #52525b; font-size: 15.5px; line-height: 1.6; max-width: 44ch; margin-bottom: 26px;">
+              Fluid motion physics, zero layout shift, and razor-sharp rendering across every viewport size without bloated frameworks.
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px;">
+              <div style="padding: 8px 14px; border-radius: 10px; border: 1px solid #e4e4e7; background: #ffffff; font-size: 13px; font-weight: 600;">⚡ 60fps Fluid Motion</div>
+              <div style="padding: 8px 14px; border-radius: 10px; border: 1px solid #e4e4e7; background: #ffffff; font-size: 13px; font-weight: 600;">📦 Zero Dependencies</div>
+            </div>
+            <div data-open-modal="view-1" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px; background: #09090b; color: #ffffff; font-size: 13.5px; font-weight: 600;">
+              Open full details <span>↗</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pillar 2 -->
+      <div data-pillar="true" data-detail-id="view-2" data-accent="#0ea5e9" role="button" tabindex="0" style="flex: 1 1 160px; position: relative; overflow: hidden; cursor: pointer; background: #fafafa; border: 1px solid #e4e4e7; border-radius: 28px; padding: 34px; display: flex; flex-direction: column; justify-content: space-between; transition: flex 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;">
+        <!-- Image Container Layer (shown when inactive) -->
+        <div data-pillar-img="true" style="position: absolute; inset: 0; opacity: 1; pointer-events: none; transition: opacity 0.35s ease; background: #f4f4f5;">
+          <img src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcQMNntD7lYEhv8QBLqKO2WHa7189NLLaQOiC0wLXGBhyNdZgy72FIYDHBILmcfS2Fp3los2zSGu3I-Tuwk" alt="Dynamic Visuals workspace preview" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+          <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9, 9, 11, 0.05) 35%, rgba(9, 9, 11, 0.68) 100%);"></div>
+          <div style="position: absolute; left: 20px; right: 20px; bottom: 20px; display: flex; align-items: center; justify-content: space-between; gap: 10px; color: #ffffff;">
+            <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.04em;">02 · Dynamic Visuals</div>
+            <div style="font-size: 12px; font-weight: 600; background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(6px); padding: 4px 10px; border-radius: 999px;">Hover</div>
+          </div>
+        </div>
+
+        <!-- Active Content Layer -->
+        <div data-pillar-content="true" style="position: relative; z-index: 2; opacity: 0; pointer-events: none; transition: opacity 0.28s ease; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;">
+            <div data-pillar-num="true" style="width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-size: 20px; font-weight: 800; background: #e4e4e7; color: #09090b;">02</div>
+            <div data-pillar-badge="true" style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #0ea5e9; background: rgba(14, 165, 233, 0.1); padding: 6px 12px; border-radius: 999px;">Active</div>
+          </div>
+
+          <div>
+            <div style="font-size: 26px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 12px;">
+              Dynamic Visuals
+            </div>
+            <div style="color: #52525b; font-size: 15.5px; line-height: 1.6; max-width: 44ch; margin-bottom: 26px;">
+              Clean typographic contrast paired with interactive motion that responds naturally to every cursor glide and click.
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px;">
+              <div style="padding: 8px 14px; border-radius: 10px; border: 1px solid #e4e4e7; background: #ffffff; font-size: 13px; font-weight: 600;">✦ Crisp Contrast</div>
+              <div style="padding: 8px 14px; border-radius: 10px; border: 1px solid #e4e4e7; background: #ffffff; font-size: 13px; font-weight: 600;">📱 Mobile First</div>
+            </div>
+            <div data-open-modal="view-2" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px; background: #0ea5e9; color: #ffffff; font-size: 13.5px; font-weight: 600;">
+              Open full details <span>↗</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pillar 3 -->
+      <div data-pillar="true" data-detail-id="view-3" data-accent="#10b981" role="button" tabindex="0" style="flex: 1 1 160px; position: relative; overflow: hidden; cursor: pointer; background: #fafafa; border: 1px solid #e4e4e7; border-radius: 28px; padding: 34px; display: flex; flex-direction: column; justify-content: space-between; transition: flex 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;">
+        <!-- Image Container Layer (shown when inactive) -->
+        <div data-pillar-img="true" style="position: absolute; inset: 0; opacity: 1; pointer-events: none; transition: opacity 0.35s ease; background: #f4f4f5;">
+          <img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcS6HFluP8ibJ0w_l2JqooyxFabyrpfDWgj0y-G6x2koPRBPymy8B3-svnmQ09kyfjSKOmE1OYCvZdhXlf8" alt="Effortless Control geometric sculpture" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+          <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9, 9, 11, 0.05) 35%, rgba(9, 9, 11, 0.68) 100%);"></div>
+          <div style="position: absolute; left: 20px; right: 20px; bottom: 20px; display: flex; align-items: center; justify-content: space-between; gap: 10px; color: #ffffff;">
+            <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.04em;">03 · Effortless Control</div>
+            <div style="font-size: 12px; font-weight: 600; background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(6px); padding: 4px 10px; border-radius: 999px;">Hover</div>
+          </div>
+        </div>
+
+        <!-- Active Content Layer -->
+        <div data-pillar-content="true" style="position: relative; z-index: 2; opacity: 0; pointer-events: none; transition: opacity 0.28s ease; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;">
+            <div data-pillar-num="true" style="width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-size: 20px; font-weight: 800; background: #e4e4e7; color: #09090b;">03</div>
+            <div data-pillar-badge="true" style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #10b981; background: rgba(16, 185, 129, 0.1); padding: 6px 12px; border-radius: 999px;">Active</div>
+          </div>
+
+          <div>
+            <div style="font-size: 26px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 12px;">
+              Effortless Control
+            </div>
+            <div style="color: #52525b; font-size: 15.5px; line-height: 1.6; max-width: 44ch; margin-bottom: 26px;">
+              Change colors, images, labels, and expanded page details directly inside each inline div—completely isolated from your main site.
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px;">
+              <div style="padding: 8px 14px; border-radius: 10px; border: 1px solid #e4e4e7; background: #ffffff; font-size: 13px; font-weight: 600;">🧩 Modular Divs</div>
+              <div style="padding: 8px 14px; border-radius: 10px; border: 1px solid #e4e4e7; background: #ffffff; font-size: 13px; font-weight: 600;">🔒 Scoped Script</div>
+            </div>
+            <div data-open-modal="view-3" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px; background: #10b981; color: #ffffff; font-size: 13.5px; font-weight: 600;">
+              Open full details <span>↗</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Slide-in Full Detail Drawer (White Theme) -->
+  <div data-drawer-backdrop="true" style="position: fixed; inset: 0; z-index: 9999; display: none; justify-content: flex-end; background: rgba(9, 9, 11, 0.38); backdrop-filter: blur(4px); opacity: 0; transition: opacity 0.3s ease;">
+    <div data-drawer-panel="true" style="width: 100%; max-width: 560px; height: 100%; overflow-y: auto; background: #ffffff; padding: 48px 36px; box-shadow: -20px 0 60px rgba(9, 9, 11, 0.14); transform: translateX(100%); transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);">
+      <div data-drawer-close="true" role="button" tabindex="0" style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #52525b; cursor: pointer; padding: 8px 14px; border-radius: 999px; border: 1px solid #e4e4e7; margin-bottom: 36px;">
+        ← Close panel
+      </div>
+
+      <div data-drawer-view="view-1" style="display: none;">
+        <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #6366f1; margin-bottom: 12px;">01 / Precision Engineering</div>
+        <div style="font-size: 32px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 16px;">Built for speed &amp; smoothness</div>
+        <div style="color: #52525b; font-size: 15.5px; line-height: 1.7; margin-bottom: 28px;">
+          Moving the cursor over any pillar activates it immediately while turning the other panels into full-bleed image previews so visitors can visually scan every option at once.
+        </div>
+        <div style="border-top: 1px solid #e4e4e7; padding-top: 20px; display: grid; gap: 16px;">
+          <div>
+            <div style="font-size: 14px; font-weight: 700; margin-bottom: 4px;">Cursor-driven focus</div>
+            <div style="font-size: 14px; color: #52525b;">Uses pointerenter and focusin so hovering or tabbing activates the panel smoothly.</div>
+          </div>
+          <div>
+            <div style="font-size: 14px; font-weight: 700; margin-bottom: 4px;">Visual image frames</div>
+            <div style="font-size: 14px; color: #52525b;">Inactive columns show their image layer cleanly while keeping a title label at the bottom.</div>
+          </div>
+        </div>
+      </div>
+
+      <div data-drawer-view="view-2" style="display: none;">
+        <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #0ea5e9; margin-bottom: 12px;">02 / Dynamic Visuals</div>
+        <div style="font-size: 32px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 16px;">Clean editorial presence</div>
+        <div style="color: #52525b; font-size: 15.5px; line-height: 1.7; margin-bottom: 28px;">
+          Pure white `#ffffff` surfaces keep your active panel crisp, while inactive panels act as visual preview windows into each option.
+        </div>
+        <div style="border-top: 1px solid #e4e4e7; padding-top: 20px; display: grid; gap: 16px;">
+          <div>
+            <div style="font-size: 14px; font-weight: 700; margin-bottom: 4px;">Slide-over detail drawer</div>
+            <div style="font-size: 14px; color: #52525b;">Click any panel or its button to open a full detail view without leaving the page.</div>
+          </div>
+          <div>
+            <div style="font-size: 14px; font-weight: 700; margin-bottom: 4px;">Keyboard accessible</div>
+            <div style="font-size: 14px; color: #52525b;">Supports Escape to close the drawer and Enter/Space to open details.</div>
+          </div>
+        </div>
+      </div>
+
+      <div data-drawer-view="view-3" style="display: none;">
+        <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #10b981; margin-bottom: 12px;">03 / Effortless Control</div>
+        <div style="font-size: 32px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 16px;">Edit straight in the HTML</div>
+        <div style="color: #52525b; font-size: 15.5px; line-height: 1.7; margin-bottom: 28px;">
+          Swap any image `src`, accent hex color, text copy, or drawer view directly inside its inline-styled `div`—no external stylesheets needed.
+        </div>
+        <div style="border-top: 1px solid #e4e4e7; padding-top: 20px; display: grid; gap: 16px;">
+          <div>
+            <div style="font-size: 14px; font-weight: 700; margin-bottom: 4px;">Swap images easily</div>
+            <div style="font-size: 14px; color: #52525b;">Update the `src` inside each `[data-pillar-img]` div to match your own photos.</div>
+          </div>
+          <div>
+            <div style="font-size: 14px; font-weight: 700; margin-bottom: 4px;">Add more panels easily</div>
+            <div style="font-size: 14px; color: #52525b;">Duplicate any pillar div and matching drawer view div to expand beyond 3 options.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sec = document.currentScript.parentElement;
+      const pillars = Array.from(sec.querySelectorAll("[data-pillar]"));
+      const backdrop = sec.querySelector("[data-drawer-backdrop]");
+      const panel = sec.querySelector("[data-drawer-panel]");
+      const closeBtn = sec.querySelector("[data-drawer-close]");
+      const drawerViews = sec.querySelectorAll("[data-drawer-view]");
+
+      function activatePillar(target) {
+        pillars.forEach((p) => {
+          const isActive = p === target;
+          const accent = p.dataset.accent || "#6366f1";
+          const imgLayer = p.querySelector("[data-pillar-img]");
+          const contentLayer = p.querySelector("[data-pillar-content]");
+          const numBox = p.querySelector("[data-pillar-num]");
+
+          if (isActive) {
+            p.style.flex = "3 1 320px";
+            p.style.background = "#ffffff";
+            p.style.border = `2px solid ${accent}`;
+            p.style.boxShadow = "0 20px 50px rgba(9, 9, 11, 0.08)";
+            if (imgLayer) {
+              imgLayer.style.opacity = "0";
+              imgLayer.style.pointerEvents = "none";
+            }
+            if (contentLayer) {
+              contentLayer.style.opacity = "1";
+              contentLayer.style.pointerEvents = "auto";
+            }
+            if (numBox) {
+              numBox.style.background = accent;
+              numBox.style.color = "#ffffff";
+            }
+          } else {
+            p.style.flex = "1 1 160px";
+            p.style.background = "#fafafa";
+            p.style.border = "1px solid #e4e4e7";
+            p.style.boxShadow = "none";
+            if (imgLayer) {
+              imgLayer.style.opacity = "1";
+              imgLayer.style.pointerEvents = "none";
+            }
+            if (contentLayer) {
+              contentLayer.style.opacity = "0";
+              contentLayer.style.pointerEvents = "none";
+            }
+            if (numBox) {
+              numBox.style.background = "#e4e4e7";
+              numBox.style.color = "#09090b";
+            }
+          }
+        });
+      }
+
+      pillars.forEach((p) => {
+        p.addEventListener("pointerenter", () => activatePillar(p));
+        p.addEventListener("focusin", () => activatePillar(p));
+        p.addEventListener("click", () => {
+          activatePillar(p);
+          openDrawer(p.dataset.detailId);
+        });
+        p.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            activatePillar(p);
+            openDrawer(p.dataset.detailId);
+          }
+        });
+      });
+
+      function openDrawer(viewId) {
+        drawerViews.forEach((v) => {
+          v.style.display = v.dataset.drawerView === viewId ? "block" : "none";
+        });
+        backdrop.style.display = "flex";
+        requestAnimationFrame(() => {
+          backdrop.style.opacity = "1";
+          panel.style.transform = "translateX(0%)";
+        });
+      }
+
+      function closeDrawer() {
+        backdrop.style.opacity = "0";
+        panel.style.transform = "translateX(100%)";
+        setTimeout(() => {
+          backdrop.style.display = "none";
+        }, 320);
+      }
+
+      closeBtn.addEventListener("click", closeDrawer);
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) closeDrawer();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && backdrop.style.display === "flex") closeDrawer();
+      });
+    })();
+  </script>
+</section>
+
+
+<section style="background-color: #ffffff; width: 100%; padding: 5.5rem 3.5rem;">
+  <div id="ortusSlider" style="max-width: 960px; margin: 0 auto; background: #f8fafc; border: 1px solid #e2e8f0; border-top: 4px solid #f97316; border-radius: 18px; padding: 3rem 2rem; text-align: center; box-shadow: 0 12px 30px rgba(11, 34, 86, 0.06); overflow: hidden; position: relative;">
+
+    <!-- Sliding Track (5 Sections) -->
+    <div id="slideTrack" style="display: flex; transition: transform 0.65s cubic-bezier(0.25, 1, 0.5, 1); width: 100%;">
+
+      <!-- Slide 1 -->
+      <div style="min-width: 100%; padding: 0 1rem;">
+        <span style="display: inline-block; background: #fff7ed; color: #f97316; font-size: 0.78rem; font-weight: 700; letter-spacing: 1.2px; padding: 4px 12px; border-radius: 20px; margin-bottom: 12px;">01 / 05 • THE OPPORTUNITY</span>
+        <h3 style="color: #0b2256; font-size: 1.75rem; font-weight: 800; margin-bottom: 12px;">Turn Potential Into Performance</h3>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.65; max-width: 720px; margin: 0 auto;">Graduates bring knowledge and ambition. Employers need people who can apply that knowledge in real business environments.</p>
+      </div>
+
+      <!-- Slide 2 -->
+      <div style="min-width: 100%; padding: 0 1rem;">
+        <span style="display: inline-block; background: #eff6ff; color: #0284c7; font-size: 0.78rem; font-weight: 700; letter-spacing: 1.2px; padding: 4px 12px; border-radius: 20px; margin-bottom: 12px;">02 / 05 • ACADEMIC FOUNDATION</span>
+        <h3 style="color: #0b2256; font-size: 1.75rem; font-weight: 800; margin-bottom: 12px;">Strong Conceptual Understanding</h3>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.65; max-width: 720px; margin: 0 auto;">Building deep subject mastery and learning agility to adapt quickly across evolving industry technologies.</p>
+      </div>
+
+      <!-- Slide 3 -->
+      <div style="min-width: 100%; padding: 0 1rem;">
+        <span style="display: inline-block; background: #fff7ed; color: #f97316; font-size: 0.78rem; font-weight: 700; letter-spacing: 1.2px; padding: 4px 12px; border-radius: 20px; margin-bottom: 12px;">03 / 05 • WORKPLACE EXPECTATIONS</span>
+        <h3 style="color: #0b2256; font-size: 1.75rem; font-weight: 800; margin-bottom: 12px;">Ownership, Quality &amp; Deadlines</h3>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.65; max-width: 720px; margin: 0 auto;">Mastering business communication, modern enterprise tools, and collaborative team execution from day one.</p>
+      </div>
+
+      <!-- Slide 4 -->
+      <div style="min-width: 100%; padding: 0 1rem;">
+        <span style="display: inline-block; background: #eff6ff; color: #0284c7; font-size: 0.78rem; font-weight: 700; letter-spacing: 1.2px; padding: 4px 12px; border-radius: 20px; margin-bottom: 12px;">04 / 05 • THE BRIDGE</span>
+        <h3 style="color: #0b2256; font-size: 1.75rem; font-weight: 800; margin-bottom: 12px;">Applied Projects &amp; Simulations</h3>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.65; max-width: 720px; margin: 0 auto;">Hands-on role-based technical training paired with real-world business simulations and professional confidence.</p>
+      </div>
+
+      <!-- Slide 5 -->
+      <div style="min-width: 100%; padding: 0 1rem;">
+        <span style="display: inline-block; background: #fff7ed; color: #f97316; font-size: 0.78rem; font-weight: 700; letter-spacing: 1.2px; padding: 4px 12px; border-radius: 20px; margin-bottom: 12px;">05 / 05 • ORTUS ADVANTAGE</span>
+        <h3 style="color: #0b2256; font-size: 1.75rem; font-weight: 800; margin-bottom: 12px;">Day-One Corporate Readiness</h3>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.65; max-width: 720px; margin: 0 auto;">Connecting forward-thinking organizations with job-ready talent prepared to deliver measurable business impact.</p>
+      </div>
+
+    </div>
+
+    <!-- Bottom Navigation Dots -->
+    <div id="slideDots" style="display: flex; justify-content: center; gap: 10px; margin-top: 24px;">
+      <button onclick="goToSlide(0)" style="width: 28px; height: 8px; border-radius: 99px; border: none; background: #f97316; cursor: pointer; transition: 0.3s;"></button>
+      <button onclick="goToSlide(1)" style="width: 10px; height: 8px; border-radius: 99px; border: none; background: #cbd5e1; cursor: pointer; transition: 0.3s;"></button>
+      <button onclick="goToSlide(2)" style="width: 10px; height: 8px; border-radius: 99px; border: none; background: #cbd5e1; cursor: pointer; transition: 0.3s;"></button>
+      <button onclick="goToSlide(3)" style="width: 10px; height: 8px; border-radius: 99px; border: none; background: #cbd5e1; cursor: pointer; transition: 0.3s;"></button>
+      <button onclick="goToSlide(4)" style="width: 10px; height: 8px; border-radius: 99px; border: none; background: #cbd5e1; cursor: pointer; transition: 0.3s;"></button>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  let currentSlide = 0;
+  const totalSlides = 5;
+  const track = document.getElementById('slideTrack');
+  const dots = document.getElementById('slideDots').children;
+  const sliderBox = document.getElementById('ortusSlider');
+
+  function goToSlide(index) {
+    currentSlide = (index + totalSlides) % totalSlides;
+    track.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+    // Update active pill indicator
+    for (let i = 0; i < totalSlides; i++) {
+      dots[i].style.width = i === currentSlide ? '28px' : '10px';
+      dots[i].style.background = i === currentSlide ? '#f97316' : '#cbd5e1';
+    }
+  }
+
+  // Auto-slide every 5 seconds (5000ms)
+  let autoPlay = setInterval(() => goToSlide(currentSlide + 1), 3000);
+
+  // Pause auto-slide when hovering over text
+  sliderBox.addEventListener('mouseenter', () => clearInterval(autoPlay));
+  sliderBox.addEventListener('mouseleave', () => {
+    autoPlay = setInterval(() => goToSlide(currentSlide + 1), 3000);
+  });
+</script>
+
+<div style="display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 24px;">
+<button
+  type="button"
+  class="btn-next"
+  onclick="switchPage('contact')"
+  style="box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px; padding: 13px 26px; border-radius: 999px; background: linear-gradient(135deg, #0b2256 0%, #13347a 60%, #f97316 145%); color: #ffffff; border: 1.5px solid rgba(251, 146, 60, 0.65); font-family: 'Segoe UI', system-ui, sans-serif; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.3px; cursor: pointer; box-shadow: 0 12px 26px rgba(6, 20, 54, 0.28), 0 0 18px rgba(249, 115, 22, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.25); transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;"
+  onmouseenter="this.style.transform='translateY(-3px)'; this.style.borderColor='#fb923c'; this.style.boxShadow='0 18px 34px rgba(6, 20, 54, 0.38), 0 0 26px rgba(249, 115, 22, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.35)'; this.firstElementChild.style.transform='translateX(-4px)';"
+  onmouseleave="this.style.transform='translateY(0)'; this.style.borderColor='rgba(251, 146, 60, 0.65)'; this.style.boxShadow='0 12px 26px rgba(6, 20, 54, 0.28), 0 0 18px rgba(249, 115, 22, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.25)'; this.firstElementChild.style.transform='translateX(0)';"
+>
+<span>Contact US</span>
+</button>
+
+  <button
+    type="button"
+    class="btn-next"
+    onclick="switchPage('career')"
+    style="box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px; padding: 13px 26px; border-radius: 999px; background: linear-gradient(135deg, #0b2256 0%, #13347a 60%, #f97316 145%); color: #ffffff; border: 1.5px solid rgba(251, 146, 60, 0.65); font-family: 'Segoe UI', system-ui, sans-serif; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.3px; cursor: pointer; box-shadow: 0 12px 26px rgba(6, 20, 54, 0.28), 0 0 18px rgba(249, 115, 22, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.25); transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;"
+    onmouseenter="this.style.transform='translateY(-3px)'; this.style.borderColor='#fb923c'; this.style.boxShadow='0 18px 34px rgba(6, 20, 54, 0.38), 0 0 26px rgba(249, 115, 22, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.35)'; this.firstElementChild.style.transform='translateX(-4px)';"
+    onmouseleave="this.style.transform='translateY(0)'; this.style.borderColor='rgba(251, 146, 60, 0.65)'; this.style.boxShadow='0 12px 26px rgba(6, 20, 54, 0.28), 0 0 18px rgba(249, 115, 22, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.25)'; this.firstElementChild.style.transform='translateX(0)';"
+  >
+    <span style="display: inline-block; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);">Careers</span>
+  </button>
+</main>
+
+  <!-- ================= PAGE 2: Careers VIEW ================= -->
+  <main id="page-career" class="page-view">
+
+  <section style="box-sizing: border-box; position: relative; background: linear-gradient(125deg, #0b2256 0%, #071536 55%, #162e63 100%); border: 5px solid #162e63; border-radius: 0px; padding: 40px; margin-bottom: 24px; overflow: hidden; display: grid; grid-template-columns: 2.4fr 1fr; align-items: start; min-height: 410px; gap: 14px;">
+
+    <!-- Subtle Geometric Grid Pattern (replaces .hero::before) -->
+    <div style="box-sizing: border-box; position: absolute; inset: 0; background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.03)1px, transparent 1px); background-size: 42px 32px; pointer-events: none;"></div>
+
+    <!-- Left Content -->
+    <div style="box-sizing: border-box; position: relative; z-index: 2;">
+      <h1 style="box-sizing: border-box; margin: 0 0 12px 0; font-size: 2.2rem; line-height: 2.9;">
+      <span style="background: linear-gradient(90deg, #38bdf8, #fb923c); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">Accelerating Through Strategic Talent</span>
+      </h1>
+      <p style="box-sizing: border-box; margin: 0; color: #ffffff; font-size: 0.96rem; line-height: 1.8; max-width: 500px;">
+        Unified executive dashboard for managing talent acquisition, enterprise consulting, and high-impact technology domains.
+      </p><br>
+
+<ul> 
+<p style="color: #F0FFFF"><span style="font-size: 25px; color: #7FFFD4">&#x263A;</span> design is important</p><br>
+<p style="color: #F0FFFF"><span style="font-size: 25px; color: #7FFFD4">&#x263A;</span> design is important</p><br>
+<p style="color: #F0FFFF"><span style="font-size: 25px; color: #7FFFD4">&#x263A;</span> design is important</p>
+</ul>
+    </div>
+
+    <!-- Right Side: Custom Ortus Vector Emblem Visual -->
+    <div style="position: relative; z-index: 2; display: flex; justify-content: center; align-items: center;">
+      <div style="width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, rgba(2, 132, 199, 0.28), rgba(4, 13, 33, 0.92)); border: 2px solid rgba(56, 189, 248, 0.35); box-shadow: 0 0 46px rgba(2, 132, 199, 0.3), inset 0 0 28px rgba(249, 115, 22, 0.25); display: flex; justify-content: center; align-items: center;">
+        <svg viewBox="0 0 120 120" fill="none" xmlns="http://w3.org" style="width: 150px; height: 150px; display: block;">
+          <defs>
+            <linearGradient id="ortusBlue" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#38BDF8" />
+              <stop offset="1" stop-color="#0B2256" />
+            </linearGradient>
+            <linearGradient id="ortusOrange" x1="10" y1="95" x2="105" y2="20" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#EA580C" />
+              <stop offset="1" stop-color="#FB923C" />
+            </linearGradient>
+          </defs>
+          <!-- Outer Crescent Ring -->
+          <path d="M88 86A42 42 1 1 1 88 34" stroke="url(#ortusBlue)" stroke-width="11" stroke-linecap="round" />
+          <!-- Rising Growth Bars -->
+          <rect x="44" y="68" width="9" height="18" rx="2" fill="#38BDF8" />
+          <rect x="58" y="56" width="9" height="30" rx="2" fill="#0284C7" />
+          <rect x="72" y="44" width="9" height="42" rx="2" fill="#7DD3FC" />
+          <!-- Orange Orbit Swoosh -->
+          <path d="M104 10L107 19L116 22L107 25L104 34L101 25L92 22L101 19Z" fill='#FB923C' />
+          <animate attributeName="opacity" values="0.65;1;0.65" dur="2.2s" repeatCount="indefinite" />       
+ </svg>
+      </div>
+    </div>
+  </section>
+
+<section style="box-sizing: border-box; width: 100%; max-width: 1120px; margin: 36px auto; padding: 12px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 26px; font-family: 'Segoe UI', system-ui, sans-serif;">
+
+  <!-- Vertical Box 1 -->
+  <article
+    style="box-sizing: border-box; position: relative; min-height: 410px; padding: 34px 28px; border-radius: 22px; background: linear-gradient(160deg, #0b2256 0%, #061436 72%, #040d21 100%); border: 1.5px solid rgba(56, 189, 248, 0.28); box-shadow: 0 18px 38px rgba(6, 20, 54, 0.22); color: #ffffff; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; cursor: pointer; transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.38s ease;"
+    onmouseenter="this.style.transform='translateY(-10px)'; this.style.borderColor='#f97316'; this.style.boxShadow='0 28px 52px rgba(6, 20, 54, 0.36), 0 0 28px rgba(249, 115, 22, 0.28)'; this.lastElementChild.style.width='100%';"
+    onmouseleave="this.style.transform='translateY(0)'; this.style.borderColor='rgba(56, 189, 248, 0.28)'; this.style.boxShadow='0 18px 38px rgba(6, 20, 54, 0.22)'; this.lastElementChild.style.width='48px';"
+  >
+    <div style="position: absolute; top: -60px; right: -50px; width: 180px; height: 180px; border-radius: 50%; background: radial-gradient(circle, rgba(249, 115, 22, 0.28) 0%, transparent 70%); pointer-events: none;"></div>
+
+    <div style="position: relative; z-index: 2;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+        <span style="font-size: 1.5rem; font-weight: 800; color: rgba(255, 255, 255, 0.22);">01</span>
+      </div>
+
+      <h3 style="margin: 0 0 12px 0; font-size: 1.5rem; font-weight: 800; line-height: 1.25; color: #ffffff;">
+        Campus to <span style="color: #fb923c;">Corporate</span>
+      </h3>
+      <p style="margin: 0 0 20px 0; font-size: 0.94rem; line-height: 1.65; color: #cbd5e1;">
+        Structured readiness tracks that transform academic fundamentals into confident, day-one workplace execution.
+      </p>
+
+      <div style="display: flex; flex-direction: column; gap: 9px; font-size: 0.86rem; color: #e2e8f0;">
+        <span>✦ Applied role-based simulations</span>
+        <span>✦ Business communication &amp; etiquette</span>
+        <span>✦ Quality, ownership &amp; deadline habits</span>
+      </div>
+    </div>
+
+    <div style="position: relative; z-index: 2; height: 3px; width: 48px; border-radius: 4px; background: linear-gradient(90deg, #f97316, #38bdf8); margin-top: 26px; transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);"></div>
+  </article>
+
+  <!-- Vertical Box 2 -->
+  <article
+    style="box-sizing: border-box; position: relative; min-height: 410px; padding: 34px 28px; border-radius: 22px; background: linear-gradient(160deg, #0b2256 0%, #061436 72%, #040d21 100%); border: 1.5px solid rgba(56, 189, 248, 0.28); box-shadow: 0 18px 38px rgba(6, 20, 54, 0.22); color: #ffffff; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; cursor: pointer; transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.38s ease;"
+    onmouseenter="this.style.transform='translateY(-10px)'; this.style.borderColor='#38bdf8'; this.style.boxShadow='0 28px 52px rgba(6, 20, 54, 0.36), 0 0 28px rgba(56, 189, 248, 0.28)'; this.lastElementChild.style.width='100%';"
+    onmouseleave="this.style.transform='translateY(0)'; this.style.borderColor='rgba(56, 189, 248, 0.28)'; this.style.boxShadow='0 18px 38px rgba(6, 20, 54, 0.22)'; this.lastElementChild.style.width='48px';"
+  >
+    <div style="position: absolute; top: -60px; right: -50px; width: 180px; height: 180px; border-radius: 50%; background: radial-gradient(circle, rgba(56, 189, 248, 0.26) 0%, transparent 70%); pointer-events: none;"></div>
+
+    <div style="position: relative; z-index: 2;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+        <span style="font-size: 1.5rem; font-weight: 800; color: rgba(255, 255, 255, 0.22);">02</span>
+      </div>
+
+      <h3 style="margin: 0 0 12px 0; font-size: 1.5rem; font-weight: 800; line-height: 1.25; color: #ffffff;">
+        Digital &amp; <span style="color: #38bdf8;">IT Capability</span>
+      </h3>
+      <p style="margin: 0 0 20px 0; font-size: 0.94rem; line-height: 1.65; color: #cbd5e1;">
+        Hands-on technical and workflow enablement built around modern enterprise delivery expectations.
+      </p>
+
+      <div style="display: flex; flex-direction: column; gap: 9px; font-size: 0.86rem; color: #e2e8f0;">
+        <span>✦ Software, IT &amp; cloud tool fluency</span>
+        <span>✦ BPO &amp; BPM process accuracy</span>
+        <span>✦ Guided live-scenario capstone tasks</span>
+      </div>
+    </div>
+
+    <div style="position: relative; z-index: 2; height: 3px; width: 48px; border-radius: 4px; background: linear-gradient(90deg, #38bdf8, #f97316); margin-top: 26px; transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);"></div>
+  </article>
+
+  <!-- Vertical Box 3 -->
+  <article
+    style="box-sizing: border-box; position: relative; min-height: 410px; padding: 34px 28px; border-radius: 22px; background: linear-gradient(160deg, #0b2256 0%, #061436 72%, #040d21 100%); border: 1.5px solid rgba(56, 189, 248, 0.28); box-shadow: 0 18px 38px rgba(6, 20, 54, 0.22); color: #ffffff; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; cursor: pointer; transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.38s ease;"
+    onmouseenter="this.style.transform='translateY(-10px)'; this.style.borderColor='#f97316'; this.style.boxShadow='0 28px 52px rgba(6, 20, 54, 0.36), 0 0 28px rgba(249, 115, 22, 0.28)'; this.lastElementChild.style.width='100%';"
+    onmouseleave="this.style.transform='translateY(0)'; this.style.borderColor='rgba(56, 189, 248, 0.28)'; this.style.boxShadow='0 18px 38px rgba(6, 20, 54, 0.22)'; this.lastElementChild.style.width='48px';"
+  >
+    <div style="position: absolute; top: -60px; right: -50px; width: 180px; height: 180px; border-radius: 50%; background: radial-gradient(circle, rgba(249, 115, 22, 0.28) 0%, transparent 70%); pointer-events: none;"></div>
+
+    <div style="position: relative; z-index: 2;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+        <span style="font-size: 1.5rem; font-weight: 800; color: rgba(255, 255, 255, 0.22);">03</span>
+      </div>
+
+      <h3 style="margin: 0 0 12px 0; font-size: 1.5rem; font-weight: 800; line-height: 1.25; color: #ffffff;">
+        Talent <span style="color: #fb923c;">Deployment</span>
+      </h3>
+      <p style="margin: 0 0 20px 0; font-size: 0.94rem; line-height: 1.65; color: #cbd5e1;">
+        Connecting vetted, job-ready talent with hiring teams across Hosur, Bengaluru, and Chennai.
+      </p>
+
+      <div style="display: flex; flex-direction: column; gap: 9px; font-size: 0.86rem; color: #e2e8f0;">
+        <span>✦ Role-mapped candidate screening</span>
+        <span>✦ Mock interviews &amp; feedback loops</span>
+        <span>✦ Faster onboarding for employers</span>
+      </div>
+    </div>
+
+    <div style="position: relative; z-index: 2; height: 3px; width: 48px; border-radius: 4px; background: linear-gradient(90deg, #f97316, #38bdf8); margin-top: 26px; transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);"></div>
+  </article>
+</section>
+
+
+<section data-bg="#ffffff" style="position: relative; overflow: hidden; padding: 96px 24px; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #09090b; background: #ffffff;">
+  <div style="max-width: 1120px; margin: 0 auto;">
+    <div style="text-align: center; max-width: 620px; margin: 0 auto 56px;">
+      <div style="font-size: clamp(32px, 4.5vw, 52px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.08; margin-bottom: 14px;">
+      <span style="color: #6366f1;">Move your cursor to tilt &amp; lift</span>
+      </div>
+      <div style="color: #52525b; font-size: 16.5px; line-height: 1.55;">
+        Pure white canvas with real 3D perspective physics, floating depth icons, and a light sheen that sweeps across each card.
+      </div>
+    </div>
+
+    <div data-tilt-grid="true" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 28px; perspective: 1200px;">
+      <div data-tilt-card="true" data-accent="#6366f1" style="position: relative; overflow: hidden; background: #ffffff; border: 1px solid #e4e4e7; border-radius: 24px; padding: 34px 28px; transform-style: preserve-3d; transition: transform 0.18s ease-out, box-shadow 0.25s ease, border-color 0.25s ease; will-change: transform;">
+        <div data-sheen="true" style="position: absolute; top: 0; left: -120%; width: 70%; height: 100%; background: linear-gradient(115deg, transparent 20%, rgba(99, 102, 241, 0.12) 50%, transparent 80%); transform: skewX(-18deg); pointer-events: none; transition: left 0.55s ease;"></div>
+        <div data-float="true" style="width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; font-size: 22px; background: #f4f4f5; border: 1px solid #e4e4e7; margin-bottom: 24px; transform: translateZ(36px); transition: transform 0.2s ease, background-color 0.2s ease;">🚀</div>
+        <div style="font-size: 20px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; transform: translateZ(20px);">3D Perspective Tilt</div>
+        <div style="color: #52525b; font-size: 14.5px; line-height: 1.6; transform: translateZ(12px);">Each card tracks your pointer angle in real time and pivots smoothly in 3D space.</div>
+      </div>
+
+      <div data-tilt-card="true" data-accent="#0ea5e9" style="position: relative; overflow: hidden; background: #ffffff; border: 1px solid #e4e4e7; border-radius: 24px; padding: 34px 28px; transform-style: preserve-3d; transition: transform 0.18s ease-out, box-shadow 0.25s ease, border-color 0.25s ease; will-change: transform;">
+        <div data-sheen="true" style="position: absolute; top: 0; left: -120%; width: 70%; height: 100%; background: linear-gradient(115deg, transparent 20%, rgba(14, 165, 233, 0.14) 50%, transparent 80%); transform: skewX(-18deg); pointer-events: none; transition: left 0.55s ease;"></div>
+        <div data-float="true" style="width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; font-size: 22px; background: #f4f4f5; border: 1px solid #e4e4e7; margin-bottom: 24px; transform: translateZ(36px); transition: transform 0.2s ease, background-color 0.2s ease;">💎</div>
+        <div style="font-size: 20px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; transform: translateZ(20px);">Light Sheen Sweep</div>
+        <div style="color: #52525b; font-size: 14.5px; line-height: 1.6; transform: translateZ(12px);">A crisp diagonal reflection glides across the white surface every time you hover over a card.</div>
+      </div>
+
+      <div data-tilt-card="true" data-accent="#10b981" style="position: relative; overflow: hidden; background: #ffffff; border: 1px solid #e4e4e7; border-radius: 24px; padding: 34px 28px; transform-style: preserve-3d; transition: transform 0.18s ease-out, box-shadow 0.25s ease, border-color 0.25s ease; will-change: transform;">
+        <div data-sheen="true" style="position: absolute; top: 0; left: -120%; width: 70%; height: 100%; background: linear-gradient(115deg, transparent 20%, rgba(16, 185, 129, 0.14) 50%, transparent 80%); transform: skewX(-18deg); pointer-events: none; transition: left 0.55s ease;"></div>
+        <div data-float="true" style="width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; font-size: 22px; background: #f4f4f5; border: 1px solid #e4e4e7; margin-bottom: 24px; transform: translateZ(36px); transition: transform 0.2s ease, background-color 0.2s ease;">⚡</div>
+        <div style="font-size: 20px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; transform: translateZ(20px);">Parallax Float</div>
+        <div style="color: #52525b; font-size: 14.5px; line-height: 1.6; transform: translateZ(12px);">The icon shifts slightly faster than the card edge, creating a layered floating illusion.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sec = document.currentScript.parentElement;
+
+      const dot = sec.querySelector("[data-pulse]");
+      if (dot) {
+        let up = true;
+        setInterval(() => {
+          dot.style.transform = up ? "scale(1.35)" : "scale(1)";
+          dot.style.opacity = up ? "0.6" : "1";
+          up = !up;
+        }, 700);
+      }
+
+      sec.querySelectorAll("[data-tilt-card]").forEach((card) => {
+        const sheen = card.querySelector("[data-sheen]");
+        const icon = card.querySelector("[data-float]");
+        const accent = card.dataset.accent || "#6366f1";
+
+        card.addEventListener("pointerenter", () => {
+          card.style.borderColor = accent;
+          card.style.boxShadow = "0 24px 48px rgba(9, 9, 11, 0.08)";
+          if (sheen) sheen.style.left = "135%";
+          if (icon) icon.style.backgroundColor = "#ffffff";
+        });
+
+        card.addEventListener("pointermove", (e) => {
+          const r = card.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width;
+          const py = (e.clientY - r.top) / r.height;
+          const rotY = (px - 0.5) * 14;
+          const rotX = (0.5 - py) * 14;
+          card.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-6px)`;
+          if (icon) {
+            const tx = (px - 0.5) * 10;
+            const ty = (py - 0.5) * 10;
+            icon.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 36px)`;
+          }
+        });
+
+        card.addEventListener("pointerleave", () => {
+          card.style.transform = "rotateX(0deg) rotateY(0deg) translateY(0px)";
+          card.style.borderColor = "#e4e4e7";
+          card.style.boxShadow = "none";
+          if (sheen) {
+            sheen.style.transition = "none";
+            sheen.style.left = "-120%";
+            requestAnimationFrame(() => {
+              sheen.style.transition = "left 0.55s ease";
+            });
+          }
+          if (icon) {
+            icon.style.transform = "translate3d(0px, 0px, 36px)";
+            icon.style.backgroundColor = "#f4f4f5";
+          }
+        });
+      });
+    })();
+  </script>
+</section>
+
+
+<section id="ortusLeftSlider" style="box-sizing: border-box; position: relative; width: 110%; max-width: 1220px; min-height: 450px; margin: 32px auto; padding: 48px 42px; background: linear-gradient(135deg, #061436 0%, #0b2256 58%, #13347a 100%); border: 5px solid rgba(249, 115, 22, 0.55); border-radius: 26px; box-shadow: 0 28px 60px rgba(6, 20, 54, 0.34), 0 0 38px rgba(249, 115, 22, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.22); overflow: hidden; display: flex; align-items: center; font-family: 'Segoe UI', system-ui, sans-serif;">
+
+  <!-- Subtle Grid Texture & Ambient Corner Glows -->
+  <div style="position: absolute; inset: 0; background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px); background-size: 32px 32px; pointer-events: none; z-index: 1;"></div>
+  <div style="position: absolute; top: -70px; right: 120px; width: 280px; height: 280px; border-radius: 50%; background: radial-gradient(circle, rgba(249, 115, 22, 0.3) 0%, transparent 70%); pointer-events: none; z-index: 1;"></div>
+  <div style="position: absolute; bottom: -80px; left: -60px; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle, rgba(56, 189, 248, 0.24) 0%, transparent 70%); pointer-events: none; z-index: 1;"></div>
+
+  <!-- Girl Image Blended Directly Inside the Outer Box (No Separate Inner Frame) -->
+  <img
+    src="C:\Users\manoj\OneDrive\Desktop\Project\Gallary\pexels-olly-3813341.png"
+    alt="Ortus Talent Solutions"
+    style="position: absolute; top: 0; right: 30px; width: 60%; height: 100%; object-fit: cover; object-position: center top; display: block; z-index: 2; filter: contrast(1.06) brightness(1.04) saturate(1.08); -webkit-mask-image: linear-gradient(to right, transparent 0%, black 32%, black 100%); mask-image: linear-gradient(to right, transparent 0%, black 32%, black 100%); pointer-events: none;"
+  />
+
+  <!-- Left Side: 5 Auto-Sliding Info Sections -->
+  <div style="box-sizing: border-box; position: relative; z-index: 3; overflow: hidden; width: 56%; min-width: 280px;">
+    <div id="ortusLeftTrack" style="box-sizing: border-box; display: flex; width: 100%; transition: transform 0.65s cubic-bezier(0.25, 1, 0.5, 1);">
+
+      <!-- Slide 1 -->
+      <div style="box-sizing: border-box; min-width: 100%; padding-right: 18px; display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 14px;">
+        <span style="display: inline-block; background: rgba(249, 115, 22, 0.18); border: 1px solid rgba(251, 146, 60, 0.55); color: #fdba74; font-size: 0.74rem; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; padding: 6px 14px; border-radius: 20px;">
+          01 / 05 • Ortus Talent
+        </span>
+        <h2 style="margin: 0; font-size: 2.2rem; line-height: 1.2; color: #ffffff; font-weight: 800;">
+          Built for <span style="color: #fb923c;">Day-One Impact</span>
+        </h2>
+        <p style="margin: 0; font-size: 1.02rem; line-height: 1.65; color: #cbd5e1; max-width: 480px;">
+          Practical mentoring that turns campus talent into workplace leaders.
+        </p>
+      </div>
+
+      <!-- Slide 2 -->
+      <div style="box-sizing: border-box; min-width: 100%; padding-right: 18px; display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 14px;">
+        <span style="display: inline-block; background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.5); color: #7dd3fc; font-size: 0.74rem; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; padding: 6px 14px; border-radius: 20px;">
+          02 / 05 • Foundation
+        </span>
+        <h2 style="margin: 0; font-size: 2.2rem; line-height: 1.2; color: #ffffff; font-weight: 800;">
+          Strong <span style="color: #38bdf8;">Core Clarity</span>
+        </h2>
+        <p style="margin: 0; font-size: 1.02rem; line-height: 1.65; color: #cbd5e1; max-width: 480px;">
+          Subject depth and learning agility built for fast-moving teams.
+        </p>
+      </div>
+
+      <!-- Slide 3 -->
+      <div style="box-sizing: border-box; min-width: 100%; padding-right: 18px; display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 14px;">
+        <span style="display: inline-block; background: rgba(249, 115, 22, 0.18); border: 1px solid rgba(251, 146, 60, 0.55); color: #fdba74; font-size: 0.74rem; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; padding: 6px 14px; border-radius: 20px;">
+          03 / 05 • Standards
+        </span>
+        <h2 style="margin: 0; font-size: 2.2rem; line-height: 1.2; color: #ffffff; font-weight: 800;">
+          Real <span style="color: #fb923c;">Work Ownership</span>
+        </h2>
+        <p style="margin: 0; font-size: 1.02rem; line-height: 1.65; color: #cbd5e1; max-width: 480px;">
+          Clear communication, business tools, quality checks, and deadlines.
+        </p>
+      </div>
+
+      <!-- Slide 4 -->
+      <div style="box-sizing: border-box; min-width: 100%; padding-right: 18px; display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 14px;">
+        <span style="display: inline-block; background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.5); color: #7dd3fc; font-size: 0.74rem; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; padding: 6px 14px; border-radius: 20px;">
+          04 / 05 • The Bridge
+        </span>
+        <h2 style="margin: 0; font-size: 2.2rem; line-height: 1.2; color: #ffffff; font-weight: 800;">
+          Live <span style="color: #38bdf8;">Project Practice</span>
+        </h2>
+        <p style="margin: 0; font-size: 1.02rem; line-height: 1.65; color: #cbd5e1; max-width: 480px;">
+          Guided simulations across IT, BPO, BPM, and enterprise workflows.
+        </p>
+      </div>
+
+      <!-- Slide 5 -->
+      <div style="box-sizing: border-box; min-width: 100%; padding-right: 18px; display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 14px;">
+        <span style="display: inline-block; background: rgba(249, 115, 22, 0.18); border: 1px solid rgba(251, 146, 60, 0.55); color: #fdba74; font-size: 0.74rem; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; padding: 6px 14px; border-radius: 20px;">
+          05 / 05 • Readiness
+        </span>
+        <h2 style="margin: 0; font-size: 2.2rem; line-height: 1.2; color: #ffffff; font-weight: 800;">
+          Confident <span style="color: #fb923c;">Career Launch</span>
+        </h2>
+        <p style="margin: 0; font-size: 1.02rem; line-height: 1.65; color: #cbd5e1; max-width: 480px;">
+          Role-aligned graduates ready for Hosur, Bengaluru, and Chennai hubs.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Decorative Gradient Bar & 5 Indicator Dots -->
+    <div style="height: 3px; width: 72px; margin: 24px 0 18px; border-radius: 4px; background: linear-gradient(90deg, #f97316, #38bdf8);"></div>
+    <div id="ortusLeftDots" style="display: flex; justify-content: flex-start; align-items: center; gap: 8px;">
+      <button type="button" onclick="setOrtusLeftSlide(0)" style="width: 30px; height: 8px; border-radius: 99px; border: none; background: #f97316; cursor: pointer; transition: 0.3s; padding: 0;"></button>
+      <button type="button" onclick="setOrtusLeftSlide(1)" style="width: 10px; height: 8px; border-radius: 99px; border: none; background: rgba(255, 255, 255, 0.3); cursor: pointer; transition: 0.3s; padding: 0;"></button>
+      <button type="button" onclick="setOrtusLeftSlide(2)" style="width: 10px; height: 8px; border-radius: 99px; border: none; background: rgba(255, 255, 255, 0.3); cursor: pointer; transition: 0.3s; padding: 0;"></button>
+      <button type="button" onclick="setOrtusLeftSlide(3)" style="width: 10px; height: 8px; border-radius: 99px; border: none; background: rgba(255, 255, 255, 0.3); cursor: pointer; transition: 0.3s; padding: 0;"></button>
+      <button type="button" onclick="setOrtusLeftSlide(4)" style="width: 10px; height: 8px; border-radius: 99px; border: none; background: rgba(255, 255, 255, 0.3); cursor: pointer; transition: 0.3s; padding: 0;"></button>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    let idx = 0;
+    const total = 5;
+    const track = document.getElementById('ortusLeftTrack');
+    const dots = document.getElementById('ortusLeftDots').children;
+    const box = document.getElementById('ortusLeftSlider');
+
+    window.setOrtusLeftSlide = function (n) {
+      idx = (n + total) % total;
+      track.style.transform = `translateX(-${idx * 100}%)`;
+      for (let i = 0; i < total; i++) {
+        dots[i].style.width = i === idx ? '30px' : '10px';
+        dots[i].style.background = i === idx ? '#f97316' : 'rgba(255, 255, 255, 0.3)';
+      }
+    };
+
+    let timer = setInterval(() => window.setOrtusLeftSlide(idx + 1), 2000);
+    box.addEventListener('mouseenter', () => clearInterval(timer));
+    box.addEventListener('mouseleave', () => {
+      timer = setInterval(() => window.setOrtusLeftSlide(idx + 1), 2000);
+    });
+  })();
+</script>
+
+
+<div style="display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 24px;">
+<button
+  type="button"
+  class="btn-next"
+  onclick="switchPage('dashboard')"
+  style="box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px; padding: 13px 26px; border-radius: 999px; background: linear-gradient(135deg, #0b2256 0%, #13347a 60%, #f97316 145%); color: #ffffff; border: 1.5px solid rgba(251, 146, 60, 0.65); font-family: 'Segoe UI', system-ui, sans-serif; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.3px; cursor: pointer; box-shadow: 0 12px 26px rgba(6, 20, 54, 0.28), 0 0 18px rgba(249, 115, 22, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.25); transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;"
+  onmouseenter="this.style.transform='translateY(-3px)'; this.style.borderColor='#fb923c'; this.style.boxShadow='0 18px 34px rgba(6, 20, 54, 0.38), 0 0 26px rgba(249, 115, 22, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.35)'; this.firstElementChild.style.transform='translateX(-4px)';"
+  onmouseleave="this.style.transform='translateY(0)'; this.style.borderColor='rgba(251, 146, 60, 0.65)'; this.style.boxShadow='0 12px 26px rgba(6, 20, 54, 0.28), 0 0 18px rgba(249, 115, 22, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.25)'; this.firstElementChild.style.transform='translateX(0)';"
+>
+<span>Dashboard</span>
+</button>
+
+  <button
+    type="button"
+    class="btn-next"
+    onclick="switchPage('service')"
+    style="box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px; padding: 13px 26px; border-radius: 999px; background: linear-gradient(135deg, #0b2256 0%, #13347a 60%, #f97316 145%); color: #ffffff; border: 1.5px solid rgba(251, 146, 60, 0.65); font-family: 'Segoe UI', system-ui, sans-serif; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.3px; cursor: pointer; box-shadow: 0 12px 26px rgba(6, 20, 54, 0.28), 0 0 18px rgba(249, 115, 22, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.25); transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;"
+    onmouseenter="this.style.transform='translateY(-3px)'; this.style.borderColor='#fb923c'; this.style.boxShadow='0 18px 34px rgba(6, 20, 54, 0.38), 0 0 26px rgba(249, 115, 22, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.35)'; this.firstElementChild.style.transform='translateX(-4px)';"
+    onmouseleave="this.style.transform='translateY(0)'; this.style.borderColor='rgba(251, 146, 60, 0.65)'; this.style.boxShadow='0 12px 26px rgba(6, 20, 54, 0.28), 0 0 18px rgba(249, 115, 22, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.25)'; this.firstElementChild.style.transform='translateX(0)';"
+  >
+    <span style="display: inline-block; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);">Service</span>
+  </button>
+</div>
+  </main>
+
+  <!-- ================= PAGE 3: service VIEW ================= -->
+  <main id="page-service" class="page-view">
+
+<section style="box-sizing: border-box; position: relative; background: linear-gradient(125deg, #0b2256 0%, #071536 55%, #162e63 100%); border: 5px solid #162e63; border-radius: 0px; padding: 40px; margin-bottom: 24px; overflow: hidden; display: grid; grid-template-columns: 1.4fr 1fr; align-items: start; min-height: 410px; gap: 24px; font-family: 'Segoe UI', system-ui, sans-serif;">
+  <div style="position: absolute; inset: 0; background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px); background-size: 32px 32px; pointer-events: none;"></div>
+
+  <div style="position: relative; z-index: 2;">
+    <h1 style="margin: 0 0 12px 0; font-size: 2.2rem; line-height: 2.9; color: #f8fafc;">
+    <span style="background: linear-gradient(90deg, #38bdf8, #fb923c); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">Accelerating Through Strategic Talent</span>
+    </h1>
+    <p style="margin: 0; color: #ffffff; font-size: 0.96rem; line-height: 1.8; max-width: 500px;">
+      Unified executive dashboard for managing talent acquisition, enterprise consulting, and high-impact technology domains.
+    </p><br>
+<ul> 
+<p style="color: #F0FFFF"><span style="font-size: 25px; color: #7FFFD4">&#x263A;</span> design is important</p><br>
+<p style="color: #F0FFFF"><span style="font-size: 25px; color: #7FFFD4">&#x263A;</span> design is important</p><br>
+<p style="color: #F0FFFF"><span style="font-size: 25px; color: #7FFFD4">&#x263A;</span> design is important</p>
+</ul>
+  </div>
+
+  <div style="position: relative; z-index: 2; display: flex; justify-content: center; align-items: center;">
+    <div style="width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, rgba(2, 132, 199, 0.28), rgba(4, 13, 33, 0.92)); border: 2px solid rgba(56, 189, 248, 0.35); box-shadow: 0 0 46px rgba(2, 132, 199, 0.3), inset 0 0 28px rgba(249, 115, 22, 0.25); display: flex; justify-content: center; align-items: center;">
+      <svg viewBox="0 0 120 120" fill="none" xmlns="http://w3.org" style="width: 150px; height: 150px; display: block;">
+        <defs>
+          <linearGradient id="ortusBlue1" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#38BDF8" />
+            <stop offset="1" stop-color="#0B2256" />
+          </linearGradient>
+          <linearGradient id="ortusOrange1" x1="10" y1="95" x2="105" y2="20" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#EA580C" />
+            <stop offset="1" stop-color="#FB923C" />
+          </linearGradient>
+        </defs>
+        <path d="M88 86A42 42 1 1 1 88 34" stroke="url(#ortusBlue1)" stroke-width="11" stroke-linecap="round" style="transform-origin: 60px 60px; animation: ortusSpin 12s linear infinite;" />
+        <rect x="44" y="68" width="9" height="18" rx="2" fill="#38BDF8" />
+        <rect x="58" y="56" width="9" height="30" rx="2" fill="#0284C7" />
+        <rect x="72" y="44" width="9" height="42" rx="2" fill="#7DD3FC" />
+        <path d="M104 10L107 19L116 22L107 25L104 34L101 25L92 22L101 19Z" fill='#FB923C'>
+        <animate attributeName="opacity" values="0.65;1;0.65" dur="2.2s" repeatCount="indefinite" />
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section style="box-sizing: border-box; position: relative; width: 100%; max-width: 1220px; min-height: 440px; margin: 32px auto; border-radius: 24px; background: #ffffff; border: 1px solid #dbeafe; box-shadow: 0 24px 60px rgba(30, 64, 175, 0.12); overflow: hidden; display: flex; align-items: center; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;">
+
+  <!-- Rising Blue Mountain Layers (Bottom Sweep Climbing to Right Peak) -->
+  <svg viewBox="0 0 1120 440" preserveAspectRatio="none" xmlns="http://w3.org" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; z-index: 1;">
+    <!-- Soft Sky Horizon Ridge -->
+    <polygon points="0,440 360,408 610,336 770,224 910,138 1035,58 1120,26 1120,440" fill="#dbeafe" />
+    <!-- Mid Royal Blue Ridge -->
+    <polygon points="120,440 470,398 690,308 835,196 965,118 1120,48 1120,440" fill="#60a5fa" fill-opacity="0.72" />
+    <!-- Deep Cobalt Ridge -->
+    <polygon points="270,440 560,392 755,286 900,182 1035,104 1120,76 1120,440" fill="#2563eb" fill-opacity="0.9" />
+    <!-- Foreground Midnight-Blue Peak -->
+    <polygon points="430,440 680,388 855,278 995,188 1120,136 1120,440" fill="#1e3a8a" />
+    <!-- Crisp Crest Highlight Line -->
+    <polyline points="0,439 360,408 610,336 770,224 910,138 1035,58 1120,26" fill="none" stroke="#93c5fd" stroke-width="2.5" />
+  </svg>
+
+  <!-- Left Side: Pure White Space with Enhanced Typography -->
+  <div style="box-sizing: border-box; position: relative; z-index: 2; width: 56%; min-width: 300px; padding: 52px 32px 72px 54px; display: flex; flex-direction: column; gap: 16px;">
+
+    <h1 style="margin: 0; font-size: 2.65rem; font-weight: 800; line-height: 1.14; letter-spacing: -0.6px; color: #0f172a;">
+     Higher With <span style="color: #1d4ed8;">Focused Talent</span>
+    </h1>
+
+    <p style="margin: 0; font-size: 1.04rem; line-height: 1.68; color: #475569; max-width: 470px;">
+      Step-by-step skill building that lifts emerging professionals from foundational learning to confident enterprise leadership.
+    </p>
+
+    <div style="width: 68px; height: 4px; border-radius: 99px; background: #2563eb; margin-top: 4px;"></div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 28px; margin-top: 8px;">
+      <div>
+        <strong style="display: block; font-size: 1.35rem; font-weight: 800; color: #1e3a8a; line-height: 1.2;">Structured</strong>
+        <span style="font-size: 0.84rem; color: #64748b;">Guided learning path</span>
+      </div>
+      <div>
+        <strong style="display: block; font-size: 1.35rem; font-weight: 800; color: #1e3a8a; line-height: 1.2;">Practical</strong>
+        <span style="font-size: 0.84rem; color: #64748b;">Real workplace delivery</span>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<section style="box-sizing: border-box; width: 100%; max-width: 1120px; margin: 36px auto; padding: 12px 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;">
+
+  <div style="box-sizing: border-box; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; row-gap: 36px;">
+
+    <!-- Card 1 (Row 1) -->
+    <article
+      onclick="openGalleryPopup(this)"
+      style="box-sizing: border-box; position: relative; height: 340px; border-radius: 20px; overflow: hidden; background: #0f172a; border: 1.5px solid #bfdbfe; box-shadow: 0 14px 32px rgba(30, 58, 138, 0.14); cursor: pointer; transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.38s ease, border-color 0.35s ease;"
+      onmouseenter="this.style.transform='translateY(-8px)'; this.style.borderColor='#2563eb'; this.style.boxShadow='0 24px 48px rgba(30, 64, 175, 0.28)'; this.children[0].style.transform='scale(1.08)'; this.children[2].style.transform='translateY(0)'; this.children[2].style.opacity='1';"
+      onmouseleave="this.style.transform='translateY(0)'; this.style.borderColor='#bfdbfe'; this.style.boxShadow='0 14px 32px rgba(30, 58, 138, 0.14)'; this.children[0].style.transform='scale(1)'; this.children[2].style.transform='translateY(18px)'; this.children[2].style.opacity='0';"
+    >
+      <img
+        src="C:\Users\manoj\OneDrive\Desktop\Project\Gallary\pexels-olia-danilevich-6326260.jpg"
+        alt="Consulting and Advisory"
+        style="width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);"
+      />
+      <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15, 23, 42, 0.08) 32%, rgba(30, 58, 138, 0.92) 100%); pointer-events: none;"></div>
+      <div style="box-sizing: border-box; position: absolute; left: 16px; right: 16px; bottom: 16px; padding: 16px 18px; border-radius: 14px; background: rgba(255, 255, 255, 0.95); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.24); opacity: 0; transform: translateY(18px); transition: opacity 0.35s ease, transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);">
+        <span style="display: inline-block; font-size: 0.7rem; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: #1d4ed8; margin-bottom: 4px;">01 • Advisory</span>
+        <h3 style="margin: 0 0 4px 0; font-size: 1.05rem; font-weight: 800; color: #0f172a;">Consulting &amp; Strategy</h3>
+        <p style="margin: 0; font-size: 0.84rem; line-height: 1.45; color: #475569;">Workforce planning and capability roadmaps tailored for growing teams.</p>
+      <li style="margin: 0; font-size: 0.84rem; line-height: 1.45; color: #475569;"><b>click for more details...</b></li>
+    </div>
+    </article>
+
+    <!-- Card 2 (Row 1) -->
+    <article		
+      onclick="openGalleryPopup(this)"
+      style="box-sizing: border-box; position: relative; height: 340px; border-radius: 20px; overflow: hidden; background: #0f172a; border: 1.5px solid #bfdbfe; box-shadow: 0 14px 32px rgba(30, 58, 138, 0.14); cursor: pointer; transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.38s ease, border-color 0.35s ease;"
+      onmouseenter="this.style.transform='translateY(-8px)'; this.style.borderColor='#2563eb'; this.style.boxShadow='0 24px 48px rgba(30, 64, 175, 0.28)'; this.children[0].style.transform='scale(1.08)'; this.children[2].style.transform='translateY(0)'; this.children[2].style.opacity='1';"
+      onmouseleave="this.style.transform='translateY(0)'; this.style.borderColor='#bfdbfe'; this.style.boxShadow='0 14px 32px rgba(30, 58, 138, 0.14)'; this.children[0].style.transform='scale(1)'; this.children[2].style.transform='translateY(18px)'; this.children[2].style.opacity='0';"
+    >
+      <img
+        src="C:\Users\manoj\OneDrive\Desktop\Project\Gallary\collaborative-process-indian-business-mans-brainstorming-meeting-officediverse-team-young-people-dressed-suits-cooperating-developing-common-project.jpg"
+        alt="Software and IT"
+        style="width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);"
+      />
+      <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15, 23, 42, 0.08) 32%, rgba(30, 58, 138, 0.92) 100%); pointer-events: none;"></div>
+      <div style="box-sizing: border-box; position: absolute; left: 16px; right: 16px; bottom: 16px; padding: 16px 18px; border-radius: 14px; background: rgba(255, 255, 255, 0.95); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.24); opacity: 0; transform: translateY(18px); transition: opacity 0.35s ease, transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);">
+        <span style="display: inline-block; font-size: 0.7rem; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: #1d4ed8; margin-bottom: 4px;">02 • Technology</span>
+        <h3 style="margin: 0 0 4px 0; font-size: 1.05rem; font-weight: 800; color: #0f172a;">Software &amp; IT</h3>
+        <p style="margin: 0; font-size: 0.84rem; line-height: 1.45; color: #475569;">Applied engineering labs covering modern tools, testing, and delivery.</p>
+    <li style="margin: 0; font-size: 0.84rem; line-height: 1.45; color: #475569;"><b>click for more details...</b></li>  
+    </div>
+    </article>
+
+    <!-- Card 3 (Row 1) -->
+    <article
+      onclick="openGalleryPopup(this)"
+      style="box-sizing: border-box; position: relative; height: 340px; border-radius: 20px; overflow: hidden; background: #0f172a; border: 1.5px solid #bfdbfe; box-shadow: 0 14px 32px rgba(30, 58, 138, 0.14); cursor: pointer; transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.38s ease, border-color 0.35s ease;"
+      onmouseenter="this.style.transform='translateY(-8px)'; this.style.borderColor='#2563eb'; this.style.boxShadow='0 24px 48px rgba(30, 64, 175, 0.28)'; this.children[0].style.transform='scale(1.08)'; this.children[2].style.transform='translateY(0)'; this.children[2].style.opacity='1';"
+      onmouseleave="this.style.transform='translateY(0)'; this.style.borderColor='#bfdbfe'; this.style.boxShadow='0 14px 32px rgba(30, 58, 138, 0.14)'; this.children[0].style.transform='scale(1)'; this.children[2].style.transform='translateY(18px)'; this.children[2].style.opacity='0';"
+    >
+      <img
+        src="C:\Users\manoj\OneDrive\Desktop\Project\Gallary\pexels-divinetechygirl-1181263.jpg"
+        alt="BPO and BPM"
+        style="width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);"
+      />
+      <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15, 23, 42, 0.08) 32%, rgba(30, 58, 138, 0.92) 100%); pointer-events: none;"></div>
+      <div style="box-sizing: border-box; position: absolute; left: 16px; right: 16px; bottom: 16px; padding: 16px 18px; border-radius: 14px; background: rgba(255, 255, 255, 0.95); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.24); opacity: 0; transform: translateY(18px); transition: opacity 0.35s ease, transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);">
+        <span style="display: inline-block; font-size: 0.7rem; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: #1d4ed8; margin-bottom: 4px;">03 • Operations</span>
+        <h3 style="margin: 0 0 4px 0; font-size: 1.05rem; font-weight: 800; color: #0f172a;">BPO &amp; BPM</h3>
+        <p style="margin: 0; font-size: 0.84rem; line-height: 1.45; color: #475569;">Process accuracy, SLA discipline, and structured client communication.</p>
+<li style="margin: 0; font-size: 0.84rem; line-height: 1.45; color: #475569;"><b>click for more details...</b></li>     
+ </div>
+    </article>
+
+    <!-- Card 4 (Row 2) -->
+    <article
+      onclick="openGalleryPopup(this)"
+      style="box-sizing: border-box; position: relative; height: 340px; border-radius: 20px; overflow: hidden; background: #0f172a; border: 1.5px solid #bfdbfe; box-shadow: 0 14px 32px rgba(30, 58, 138, 0.14); cursor: pointer; transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.38s ease, border-color 0.35s ease;"
+      onmouseenter="this.style.transform='translateY(-8px)'; this.style.borderColor='#2563eb'; this.style.boxShadow='0 24px 48px rgba(30, 64, 175, 0.28)'; this.children[0].style.transform='scale(1.08)'; this.children[2].style.transform='translateY(0)'; this.children[2].style.opacity='1';"
+      onmouseleave="this.style.transform='translateY(0)'; this.style.borderColor='#bfdbfe'; this.style.boxShadow='0 14px 32px rgba(30, 58, 138, 0.14)'; this.children[0].style.transform='scale(1)'; this.children[2].style.transform='translateY(18px)'; this.children[2].style.opacity='0';"
+    >
+      <img
+        src="C:\Users\manoj\OneDrive\Desktop\Project\Gallary\pexels-thirdman-8469935.jpg"
+        alt="Talent Development"
+        style="width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);"
+      />
+      <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15, 23, 42, 0.08) 32%, rgba(30, 58, 138, 0.92) 100%); pointer-events: none;"></div>
+      <div style="box-sizing: border-box; position: absolute; left: 16px; right: 16px; bottom: 16px; padding: 16px 18px; border-radius: 14px; background: rgba(255, 255, 255, 0.95); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.24); opacity: 0; transform: translateY(18px); transition: opacity 0.35s ease, transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);">
+        <span style="display: inline-block; font-size: 0.7rem; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: #1d4ed8; margin-bottom: 4px;">04 • Growth</span>
+        <h3 style="margin: 0 0 4px 0; font-size: 1.05rem; font-weight: 800; color: #0f172a;">Talent Development</h3>
+        <p style="margin: 0; font-size: 0.84rem; line-height: 1.45; color: #475569;">Guided mentoring tracks that accelerate learning agility on the job.</p>
+<li style="margin: 0; font-size: 0.84rem; line-height: 1.45; color: #475569;"><b>click for more details...</b></li>
+      </div>
+    </article>
+
+    <!-- Card 5 (Row 2) -->
+    <article
+      onclick="openGalleryPopup(this)"
+      style="box-sizing: border-box; position: relative; height: 340px; border-radius: 20px; overflow: hidden; background: #0f172a; border: 1.5px solid #bfdbfe; box-shadow: 0 14px 32px rgba(30, 58, 138, 0.14); cursor: pointer; transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.38s ease, border-color 0.35s ease;"
+      onmouseenter="this.style.transform='translateY(-8px)'; this.style.borderColor='#2563eb'; this.style.boxShadow='0 24px 48px rgba(30, 64, 175, 0.28)'; this.children[0].style.transform='scale(1.08)'; this.children[2].style.transform='translateY(0)'; this.children[2].style.opacity='1';"
+      onmouseleave="this.style.transform='translateY(0)'; this.style.borderColor='#bfdbfe'; this.style.boxShadow='0 14px 32px rgba(30, 58, 138, 0.14)'; this.children[0].style.transform='scale(1)'; this.children[2].style.transform='translateY(18px)'; this.children[2].style.opacity='0';"
+    >
+      <img
+        src="C:\Users\manoj\OneDrive\Desktop\Project\Gallary\pexels-kweku-pozybhle-directs-2150395952-31161705.jpg"
+        alt="Business and Digital Skills"
+        style="width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);"
+      />
+      <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15, 23, 42, 0.08) 32%, rgba(30, 58, 138, 0.92) 100%); pointer-events: none;"></div>
+      <div style="box-sizing: border-box; position: absolute; left: 16px; right: 16px; bottom: 16px; padding: 16px 18px; border-radius: 14px; background: rgba(255, 255, 255, 0.95); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.24); opacity: 0; transform: translateY(18px); transition: opacity 0.35s ease, transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);">
+        <span style="display: inline-block; font-size: 0.7rem; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: #1d4ed8; margin-bottom: 4px;">05 • Skills</span>
+        <h3 style="margin: 0 0 4px 0; font-size: 1.05rem; font-weight: 800; color: #0f172a;">Business &amp; Digital Skills</h3>
+        <p style="margin: 0; font-size: 0.84rem; line-height: 1.45; color: #475569;">Hands-on fluency with workplace software, reporting, and collaboration.</p>
+<li style="margin: 0; font-size: 0.84rem; line-height: 1.45; color: #475569;"><b>click for more details...</b></li> 
+     </div>
+    </article>
+
+    <!-- Card 6 (Row 2) -->
+    <article
+      onclick="openGalleryPopup(this)"
+      style="box-sizing: border-box; position: relative; height: 340px; border-radius: 20px; overflow: hidden; background: #0f172a; border: 1.5px solid #bfdbfe; box-shadow: 0 14px 32px rgba(30, 58, 138, 0.14); cursor: pointer; transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.38s ease, border-color 0.35s ease;"
+      onmouseenter="this.style.transform='translateY(-8px)'; this.style.borderColor='#2563eb'; this.style.boxShadow='0 24px 48px rgba(30, 64, 175, 0.28)'; this.children[0].style.transform='scale(1.08)'; this.children[2].style.transform='translateY(0)'; this.children[2].style.opacity='1';"
+      onmouseleave="this.style.transform='translateY(0)'; this.style.borderColor='#bfdbfe'; this.style.boxShadow='0 14px 32px rgba(30, 58, 138, 0.14)'; this.children[0].style.transform='scale(1)'; this.children[2].style.transform='translateY(18px)'; this.children[2].style.opacity='0';"
+    >
+      <img
+        src="C:\Users\manoj\OneDrive\Desktop\Project\Gallary\pexels-ilya-perelude-85999447-8936769.jpg"
+        alt="Career Readiness"
+        style="width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);"
+      />
+      <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15, 23, 42, 0.08) 32%, rgba(30, 58, 138, 0.92) 100%); pointer-events: none;"></div>
+      <div style="box-sizing: border-box; position: absolute; left: 16px; right: 16px; bottom: 16px; padding: 16px 18px; border-radius: 14px; background: rgba(255, 255, 255, 0.95); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.24); opacity: 0; transform: translateY(18px); transition: opacity 0.35s ease, transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);">
+        <span style="display: inline-block; font-size: 0.7rem; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: #1d4ed8; margin-bottom: 4px;">06 • Placement</span>
+        <h3 style="margin: 0 0 4px 0; font-size: 1.05rem; font-weight: 800; color: #0f172a;">Career Readiness</h3>
+        <p style="margin: 0; font-size: 0.84rem; line-height: 1.45; color: #475569;">Mock interviews and role alignment for Hosur, Bengaluru, and Chennai teams.</p>
+<li style="margin: 0; font-size: 0.84rem; line-height: 1.45; color: #475569;"><b>click for more details...</b></li> 
+     </div>
+    </article>
+
+  </div>
+
+  <!-- Click Pop-Up Overlay -->
+  <div
+    onclick="if (event.target === this) closeGalleryPopup(this);"
+    data-ortus-popup="true"
+    style="display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); align-items: center; justify-content: center; padding: 20px;"
+  >
+    <div style="box-sizing: border-box; position: relative; width: 100%; max-width: 540px; border-radius: 22px; overflow: hidden; background: #ffffff; border: 1.5px solid #bfdbfe; box-shadow: 0 28px 64px rgba(15, 23, 42, 0.42);">
+      <button
+        type="button"
+        aria-label="Close popup"
+        onclick="closeGalleryPopup(this.closest('[data-ortus-popup]'))"
+        style="position: absolute; top: 14px; right: 14px; z-index: 2; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.4); background: rgba(15, 23, 42, 0.72); color: #ffffff; font-size: 1.25rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center;"
+      >&times;</button>
+
+      <img data-popup-img src="" alt="" style="width: 100%; height: 280px; object-fit: cover; object-position: center top; display: block; background: #0f172a;" />
+
+      <div style="padding: 24px 26px 26px;">
+        <span data-popup-tag style="display: inline-block; background: #eff6ff; border: 1px solid #bfdbfe; color: #1d4ed8; font-size: 0.72rem; font-weight: 800; letter-spacing: 1.3px; text-transform: uppercase; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;"></span>
+        <h3 data-popup-title style="margin: 0 0 8px 0; font-size: 1.45rem; font-weight: 800; color: #0f172a;"></h3>
+        <p data-popup-desc style="margin: 0; font-size: 0.96rem; line-height: 1.65; color: #475569;"></p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<script>
+  function openGalleryPopup(card) {
+    const popup = card.closest('section').querySelector('[data-ortus-popup]');
+    const img = card.querySelector('img');
+    const infoBox = card.children[2];
+
+    popup.querySelector('[data-popup-img]').src = img.getAttribute('src');
+    popup.querySelector('[data-popup-img]').alt = img.getAttribute('alt') || '';
+    popup.querySelector('[data-popup-tag]').textContent = infoBox.querySelector('span').textContent;
+    popup.querySelector('[data-popup-title]').textContent = infoBox.querySelector('h3').textContent;
+    popup.querySelector('[data-popup-desc]').textContent = infoBox.querySelector('p').textContent;
+    popup.style.display = 'flex';
+  }
+
+  function closeGalleryPopup(popup) {
+    if (popup) popup.style.display = 'none';
+  }
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') {
+      document.querySelectorAll('[data-ortus-popup]').forEach(closeGalleryPopup);
+    }
+  });
+</script>
+
+   <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 24px;">
+<button
+  type="button"
+  class="btn-next"
+  onclick="switchPage('career')"
+  style="box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px; padding: 13px 26px; border-radius: 999px; background: linear-gradient(135deg, #0b2256 0%, #13347a 60%, #f97316 145%); color: #ffffff; border: 1.5px solid rgba(251, 146, 60, 0.65); font-family: 'Segoe UI', system-ui, sans-serif; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.3px; cursor: pointer; box-shadow: 0 12px 26px rgba(6, 20, 54, 0.28), 0 0 18px rgba(249, 115, 22, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.25); transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;"
+  onmouseenter="this.style.transform='translateY(-3px)'; this.style.borderColor='#fb923c'; this.style.boxShadow='0 18px 34px rgba(6, 20, 54, 0.38), 0 0 26px rgba(249, 115, 22, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.35)'; this.firstElementChild.style.transform='translateX(-4px)';"
+  onmouseleave="this.style.transform='translateY(0)'; this.style.borderColor='rgba(251, 146, 60, 0.65)'; this.style.boxShadow='0 12px 26px rgba(6, 20, 54, 0.28), 0 0 18px rgba(249, 115, 22, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.25)'; this.firstElementChild.style.transform='translateX(0)';"
+>
+<span>Careers</span>
+</button>
+
+  <button
+    type="button"
+    class="btn-next"
+    onclick="switchPage('contact')"
+    style="box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px; padding: 13px 26px; border-radius: 999px; background: linear-gradient(135deg, #0b2256 0%, #13347a 60%, #f97316 145%); color: #ffffff; border: 1.5px solid rgba(251, 146, 60, 0.65); font-family: 'Segoe UI', system-ui, sans-serif; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.3px; cursor: pointer; box-shadow: 0 12px 26px rgba(6, 20, 54, 0.28), 0 0 18px rgba(249, 115, 22, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.25); transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;"
+    onmouseenter="this.style.transform='translateY(-3px)'; this.style.borderColor='#fb923c'; this.style.boxShadow='0 18px 34px rgba(6, 20, 54, 0.38), 0 0 26px rgba(249, 115, 22, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.35)'; this.firstElementChild.style.transform='translateX(-4px)';"
+    onmouseleave="this.style.transform='translateY(0)'; this.style.borderColor='rgba(251, 146, 60, 0.65)'; this.style.boxShadow='0 12px 26px rgba(6, 20, 54, 0.28), 0 0 18px rgba(249, 115, 22, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.25)'; this.firstElementChild.style.transform='translateX(0)';"
+  >
+    <span style="display: inline-block; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);">Contact US</span>
+  </button>
+ </main>
+
+
+  <!-- ================= PAGE 4: contact VIEW ================= -->
+  <main id="page-contact" class="page-view">
+
+<section style="box-sizing: border-box; position: relative; background: linear-gradient(125deg, #0b2256 0%, #071536 55%, #162e63 100%); border: 5px solid #162e63; border-radius: 0px; padding: 40px; margin-bottom: 24px; overflow: hidden; display: grid; grid-template-columns: 1.4fr 1fr; align-items: start; min-height: 410px; gap: 24px; font-family: 'Segoe UI', system-ui, sans-serif;">
+  <div style="position: absolute; inset: 0; background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px); background-size: 32px 32px; pointer-events: none;"></div>
+
+  <div style="position: relative; z-index: 2;">
+    <h1 style="margin: 0 0 12px 0; font-size: 2.2rem; line-height: 2.9; color: #f8fafc;">
+    <span style="background: linear-gradient(90deg, #38bdf8, #fb923c); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">Accelerating Through Strategic Talent</span>
+    </h1>
+    <p style="margin: 0; color: #ffffff; font-size: 0.96rem; line-height: 1.8; max-width: 500px;">
+      Unified executive dashboard for managing talent acquisition, enterprise consulting, and high-impact technology domains.
+    </p><br>
+<ul> 
+<p style="color: #F0FFFF"><span style="font-size: 25px; color: #7FFFD4">&#x263A;</span> design is important</p><br>
+<p style="color: #F0FFFF"><span style="font-size: 25px; color: #7FFFD4">&#x263A;</span> design is important</p><br>
+<p style="color: #F0FFFF"><span style="font-size: 25px; color: #7FFFD4">&#x263A;</span> design is important</p>
+</ul>
+
+  </div>
+
+  <div style="position: relative; z-index: 2; display: flex; justify-content: center; align-items: center;">
+    <div style="width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, rgba(2, 132, 199, 0.28), rgba(4, 13, 33, 0.92)); border: 2px solid rgba(56, 189, 248, 0.35); box-shadow: 0 0 46px rgba(2, 132, 199, 0.3), inset 0 0 28px rgba(249, 115, 22, 0.25); display: flex; justify-content: center; align-items: center;">
+      <svg viewBox="0 0 120 120" fill="none" xmlns="http://w3.org" style="width: 150px; height: 150px; display: block;">
+
+        <!-- Spinning Crescent Ring (No ID Needed) -->
+        <g>
+          <path d="M88 86A42 42 1 1 1 88 34" stroke="#38BDF8" stroke-width="11" stroke-linecap="round" />
+        </g>
+
+        <!-- Rising Growth Bars -->
+        <rect x="44" y="68" width="9" height="18" rx="2" fill="#38BDF8" />
+        <rect x="58" y="56" width="9" height="30" rx="2" fill="#0284C7" />
+        <rect x="72" y="44" width="9" height="42" rx="2" fill="#7DD3FC" />
+
+        <!-- Orange Accent Star -->
+        <path d="M104 10L107 19L116 22L107 25L104 34L101 25L92 22L101 19Z" fill="#FB923C">
+          <animate attributeName="opacity" values="0.65;1;0.65" dur="2.2s" repeatCount="indefinite" />
+        </path>
+      </svg>
+    </div>
+  </div>
+</section>
+
+
+<section data-bg="#ffffff" style="position: relative; padding: 96px 24px; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #09090b; background: #ffffff;">
+  <div style="max-width: 1140px; margin: 0 auto;">
+    <div style="margin-bottom: 48px;">
+
+      <div style="font-size: clamp(32px, 4.4vw, 50px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.06; max-width: 18ch;">
+        Three stories, <span style="color: #7c3aed;">one fluid stage</span>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 36px; align-items: stretch;">
+      <!-- LEFT: Interactive Selector List -->
+      <div data-stage-list="true" style="display: flex; flex-direction: column; border-top: 1px solid #e4e4e7;">
+
+        <!-- Item 1 (Starts Active) -->
+        <div data-stage-item="true" data-target="stage-1" data-accent="#7c3aed" role="button" tabindex="0" style="position: relative; padding: 28px 20px 28px 26px; border-bottom: 1px solid #e4e4e7; cursor: pointer; background: #fafafa; transition: background-color 0.25s ease, padding-left 0.25s ease;">
+          <div data-bar="true" style="position: absolute; left: 0; top: 18px; bottom: 18px; width: 4px; border-radius: 99px; background: #7c3aed; opacity: 1; transition: opacity 0.25s ease, transform 0.25s ease;"></div>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <span data-num="true" style="font-size: 13px; font-weight: 800; color: #7c3aed;">01</span>
+              <span style="font-size: 20px; font-weight: 700; letter-spacing: -0.02em;">Minimalist Spaces</span>
+            </div>
+            <span data-arrow="true" style="font-size: 18px; color: #7c3aed; opacity: 1; transform: translateX(0); transition: opacity 0.25s ease, transform 0.25s ease;">↗</span>
+          </div>
+          <div style="color: #52525b; font-size: 14.5px; line-height: 1.55; padding-left: 28px;">
+            Bright, uncluttered layouts where natural whitespace keeps attention focused.
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div data-stage-item="true" data-target="stage-2" data-accent="#0284c7" role="button" tabindex="0" style="position: relative; padding: 28px 20px 28px 20px; border-bottom: 1px solid #e4e4e7; cursor: pointer; background: #ffffff; transition: background-color 0.25s ease, padding-left 0.25s ease;">
+          <div data-bar="true" style="position: absolute; left: 0; top: 18px; bottom: 18px; width: 4px; border-radius: 99px; background: #0284c7; opacity: 0; transition: opacity 0.25s ease, transform 0.25s ease;"></div>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <span data-num="true" style="font-size: 13px; font-weight: 800; color: #a1a1aa;">02</span>
+              <span style="font-size: 20px; font-weight: 700; letter-spacing: -0.02em;">Sculpted Geometry</span>
+            </div>
+            <span data-arrow="true" style="font-size: 18px; color: #0284c7; opacity: 0; transform: translateX(-6px); transition: opacity 0.25s ease, transform 0.25s ease;">↗</span>
+          </div>
+          <div style="color: #52525b; font-size: 14.5px; line-height: 1.55; padding-left: 28px;">
+            Sharp angles, light refraction, and bold accents that bring depth to motion.
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div data-stage-item="true" data-target="stage-3" data-accent="#059669" role="button" tabindex="0" style="position: relative; padding: 28px 20px 28px 20px; border-bottom: 1px solid #e4e4e7; cursor: pointer; background: #ffffff; transition: background-color 0.25s ease, padding-left 0.25s ease;">
+          <div data-bar="true" style="position: absolute; left: 0; top: 18px; bottom: 18px; width: 4px; border-radius: 99px; background: #059669; opacity: 0; transition: opacity 0.25s ease, transform 0.25s ease;"></div>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <span data-num="true" style="font-size: 13px; font-weight: 800; color: #a1a1aa;">03</span>
+              <span style="font-size: 20px; font-weight: 700; letter-spacing: -0.02em;">Sunlit Studios</span>
+            </div>
+            <span data-arrow="true" style="font-size: 18px; color: #059669; opacity: 0; transform: translateX(-6px); transition: opacity 0.25s ease, transform 0.25s ease;">↗</span>
+          </div>
+          <div style="color: #52525b; font-size: 14.5px; line-height: 1.55; padding-left: 28px;">
+            Warm daylight textures and organic elements balanced with crisp structure.
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Single Main Active Feature Frame -->
+      <div data-stage-display="true" style="position: relative; min-height: 360px; border-radius: 26px; overflow: hidden; border: 1px solid #e4e4e7; background: #fafafa; cursor: pointer;">
+        <!-- View 1 -->
+        <div data-stage-panel="stage-1" style="position: absolute; inset: 0; opacity: 1; transform: translateY(0px); transition: opacity 0.35s ease, transform 0.35s ease; pointer-events: auto;">
+          <img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcQbQ5Y3m3Zq6hHQSBuXhCnsSbLUcCoa3QTcSPOOD8TN0OJdReqGD-_rllxqQWqlN6wOSDnAqjKSbS0Bg0U" alt="Minimalist Spaces" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+          <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,9,11,0.06) 30%, rgba(9,9,11,0.76) 100%);"></div>
+          <div style="position: absolute; left: 26px; right: 26px; bottom: 24px; color: #ffffff; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px;">
+            <div>
+              <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.85; margin-bottom: 6px;">01 / Featured</div>
+              <div style="font-size: 24px; font-weight: 800; letter-spacing: -0.02em;">Minimalist Spaces</div>
+            </div>
+            <div style="padding: 9px 16px; border-radius: 999px; background: #ffffff; color: #09090b; font-size: 13px; font-weight: 700;">Explore details →</div>
+          </div>
+        </div>
+
+        <!-- View 2 -->
+        <div data-stage-panel="stage-2" style="position: absolute; inset: 0; opacity: 0; transform: translateY(10px); transition: opacity 0.35s ease, transform 0.35s ease; pointer-events: none;">
+          <img src="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcSUOhccHsv86mUO_s3gnt6u8Q6GCqDIMUHuvVny6Qj08tR2rEqvRgCP6Lun0W8siVWeo5a0K9RXaWuEot0" alt="Sculpted Geometry" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+          <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,9,11,0.06) 30%, rgba(9,9,11,0.76) 100%);"></div>
+          <div style="position: absolute; left: 26px; right: 26px; bottom: 24px; color: #ffffff; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px;">
+            <div>
+              <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.85; margin-bottom: 6px;">02 / Featured</div>
+              <div style="font-size: 24px; font-weight: 800; letter-spacing: -0.02em;">Sculpted Geometry</div>
+            </div>
+            <div style="padding: 9px 16px; border-radius: 999px; background: #ffffff; color: #09090b; font-size: 13px; font-weight: 700;">Explore details →</div>
+          </div>
+        </div>
+
+        <!-- View 3 -->
+        <div data-stage-panel="stage-3" style="position: absolute; inset: 0; opacity: 0; transform: translateY(10px); transition: opacity 0.35s ease, transform 0.35s ease; pointer-events: none;">
+          <img src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcS_mJ9C59pA4KemSAz-ac9elNZqXHsX_jA9FrRe7nrHtSK7K2bhvdDSreKl_AQflHkQ1d05mqBx_ebQJxc" alt="Sunlit Studios" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+          <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,9,11,0.06) 30%, rgba(9,9,11,0.76) 100%);"></div>
+          <div style="position: absolute; left: 26px; right: 26px; bottom: 24px; color: #ffffff; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px;">
+            <div>
+              <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.85; margin-bottom: 6px;">03 / Featured</div>
+              <div style="font-size: 24px; font-weight: 800; letter-spacing: -0.02em;">Sunlit Studios</div>
+            </div>
+            <div style="padding: 9px 16px; border-radius: 999px; background: #ffffff; color: #09090b; font-size: 13px; font-weight: 700;">Explore details →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-in Full Detail Drawer -->
+  <div data-drawer-bg="true" style="position: fixed; inset: 0; z-index: 9999; display: none; justify-content: flex-end; background: rgba(9,9,11,0.38); backdrop-filter: blur(4px); opacity: 0; transition: opacity 0.28s ease;">
+    <div data-drawer-box="true" style="width: 100%; max-width: 540px; height: 100%; overflow-y: auto; background: #ffffff; padding: 48px 36px; box-shadow: -20px 0 60px rgba(9,9,11,0.14); transform: translateX(100%); transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);">
+      <div data-drawer-close="true" role="button" tabindex="0" style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #52525b; cursor: pointer; padding: 8px 14px; border-radius: 999px; border: 1px solid #e4e4e7; margin-bottom: 32px;">← Back</div>
+
+      <div data-detail="stage-1" style="display: none;">
+        <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #7c3aed; margin-bottom: 10px;">01 / Minimalist Spaces</div>
+        <div style="font-size: 30px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 14px;">Calm clarity on a white canvas</div>
+        <div style="color: #52525b; font-size: 15.5px; line-height: 1.7;">Hovering any selector row updates the main preview stage smoothly. Click to explore fuller details without leaving the page.</div>
+      </div>
+
+      <div data-detail="stage-2" style="display: none;">
+        <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #0284c7; margin-bottom: 10px;">02 / Sculpted Geometry</div>
+        <div style="font-size: 30px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 14px;">Contrast that holds attention</div>
+        <div style="color: #52525b; font-size: 15.5px; line-height: 1.7;">Each panel pairs crisp typography with a distinct accent color so visitors immediately know which option is active.</div>
+      </div>
+
+      <div data-detail="stage-3" style="display: none;">
+        <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #059669; margin-bottom: 10px;">03 / Sunlit Studios</div>
+        <div style="font-size: 30px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 14px;">Warm, human energy</div>
+        <div style="color: #52525b; font-size: 15.5px; line-height: 1.7;">Everything is scoped to this single section with inline styles and `data-*` attributes so you can adapt it in seconds.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sec = document.currentScript.parentElement;
+      const items = Array.from(sec.querySelectorAll("[data-stage-item]"));
+      const panels = Array.from(sec.querySelectorAll("[data-stage-panel]"));
+      const display = sec.querySelector("[data-stage-display]");
+      const drawerBg = sec.querySelector("[data-drawer-bg]");
+      const drawerBox = sec.querySelector("[data-drawer-box]");
+      const drawerClose = sec.querySelector("[data-drawer-close]");
+      const details = Array.from(sec.querySelectorAll("[data-detail]"));
+      let activeId = "stage-1";
+
+      function setActive(id) {
+        activeId = id;
+        let accent = "#7c3aed";
+
+        items.forEach((it) => {
+          const isOn = it.dataset.target === id;
+          const bar = it.querySelector("[data-bar]");
+          const num = it.querySelector("[data-num]");
+          const arr = it.querySelector("[data-arrow]");
+          if (isOn) accent = it.dataset.accent || accent;
+
+          it.style.paddingLeft = isOn ? "26px" : "20px";
+          it.style.backgroundColor = isOn ? "#fafafa" : "#ffffff";
+          if (bar) bar.style.opacity = isOn ? "1" : "0";
+          if (num) num.style.color = isOn ? accent : "#a1a1aa";
+          if (arr) {
+            arr.style.opacity = isOn ? "1" : "0";
+            arr.style.transform = isOn ? "translateX(0)" : "translateX(-6px)";
+          }
+        });
+
+        panels.forEach((p) => {
+          const isOn = p.dataset.stagePanel === id;
+          p.style.opacity = isOn ? "1" : "0";
+          p.style.transform = isOn ? "translateY(0px)" : "translateY(10px)";
+          p.style.pointerEvents = isOn ? "auto" : "none";
+        });
+      }
+
+      function openDrawer(id) {
+        details.forEach((d) => {
+          d.style.display = d.dataset.detail === id ? "block" : "none";
+        });
+        drawerBg.style.display = "flex";
+        requestAnimationFrame(() => {
+          drawerBg.style.opacity = "1";
+          drawerBox.style.transform = "translateX(0%)";
+        });
+      }
+
+      function closeDrawer() {
+        drawerBg.style.opacity = "0";
+        drawerBox.style.transform = "translateX(100%)";
+        setTimeout(() => (drawerBg.style.display = "none"), 300);
+      }
+
+      items.forEach((it) => {
+        it.addEventListener("pointerenter", () => setActive(it.dataset.target));
+        it.addEventListener("focusin", () => setActive(it.dataset.target));
+        it.addEventListener("click", () => {
+          setActive(it.dataset.target);
+          openDrawer(it.dataset.target);
+        });
+      });
+
+      display.addEventListener("click", () => openDrawer(activeId));
+      drawerClose.addEventListener("click", closeDrawer);
+      drawerBg.addEventListener("click", (e) => {
+        if (e.target === drawerBg) closeDrawer();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && drawerBg.style.display === "flex") closeDrawer();
+      });
+    })();
+  </script>
+</section>
+
+
+<section style="box-sizing: border-box; width: 100%; min-height: 100vh; margin: 0; display: flex; flex-wrap: nowrap; align-items: stretch; gap: 28px; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;">
+
+  <!-- Left Side: Fixed 10 cm Wide Full-Height Image Banner (Grows Endlessly Downward) -->
+  <aside style="box-sizing: border-box; position: relative; flex: 0 0 10cm; width: 10cm; min-height: 100vh; height: auto; top: 0; left: 0; bottom: 0; width: 10cm; z-index: 50; padding: 36px 26px; background-color: #061436; border-right: 3px solid #f97316; box-shadow: 10px 0 32px rgba(4, 13, 33, 0.28); color: #f8fafc; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; gap: 18px;">
+
+    <!-- Full-Bleed Background Image (Stretches With Banner Height) -->
+    <img
+      src="C:\Users\manoj\OneDrive\Desktop\Project\Gallary\pexels-sirmudi_photography-2155088036-35119581.jpg"
+      alt="Ortus Talent Solutions"
+      style="position: absolute; inset: 0; min-height: 100%; width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; z-index: 0; filter: contrast(1.06) brightness(0.92);"
+    />
+
+    <!-- Deep Navy Readability Gradient Overlay -->
+    <div style="position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(6, 20, 54, 0.86) 0%, rgba(11, 34, 86, 0.78) 48%, rgba(4, 13, 33, 0.94) 100%); pointer-events: none;"></div>
+
+    <!-- Enhanced Matching Info Inside the Banner -->
+    <div style="position: relative; z-index: 2; display: flex; flex-direction: column; gap: 14px;">
+      <span style="display: inline-block; width: fit-content; background: rgba(249, 115, 22, 0.22); border: 1px solid rgba(251, 146, 60, 0.65); color: #fdba74; font-size: 0.72rem; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; padding: 5px 12px; border-radius: 999px;">
+        Ortus Talent Solutions
+      </span>
+
+      <h2 style="margin: 0; font-size: 1.75rem; font-weight: 800; line-height: 1.22; color: #ffffff;">
+        Build Your <span style="color: #fb923c;">Next Chapter</span> With Us
+      </h2>
+
+      <p style="margin: 0; font-size: 0.92rem; line-height: 1.62; color: #e2e8f0;">
+        Share your profile and resume to connect with hiring mandates, campus-to-corporate tracks, and consulting roles.
+      </p>
+
+      <div style="height: 3px; width: 64px; border-radius: 4px; background: linear-gradient(90deg, #f97316, #38bdf8); margin-top: 2px;"></div>
+    </div>
+
+    <!-- Banner Highlight Cards (Add More <div> Items Below; Banner Extends Downward) -->
+    <div style="position: relative; z-index: 2; display: flex; flex-direction: column; gap: 12px; margin-top: 6px;">
+      <div style="padding: 14px 16px; border-radius: 12px; background: rgba(4, 13, 33, 0.68); border: 1px solid rgba(56, 189, 248, 0.35); border-left: 4px solid #38bdf8;">
+        <strong style="display: block; font-size: 0.9rem; color: #ffffff; margin-bottom: 3px;">Talent Hubs</strong>
+        <span style="font-size: 0.84rem; color: #cbd5e1;">Hosur • Bengaluru • Chennai</span>
+      </div>
+
+      <div style="padding: 14px 16px; border-radius: 12px; background: rgba(4, 13, 33, 0.68); border: 1px solid rgba(251, 146, 60, 0.35); border-left: 4px solid #f97316;">
+        <strong style="display: block; font-size: 0.9rem; color: #ffffff; margin-bottom: 3px;">Core Domains</strong>
+        <span style="font-size: 0.84rem; color: #cbd5e1;">Software &amp; IT, BPO &amp; BPM, Advisory</span>
+      </div>
+
+      <div style="padding: 14px 16px; border-radius: 12px; background: rgba(4, 13, 33, 0.68); border: 1px solid rgba(255, 255, 255, 0.22); border-left: 4px solid #7dd3fc;">
+        <strong style="display: block; font-size: 0.9rem; color: #ffffff; margin-bottom: 3px;">Working Hours</strong>
+        <span style="font-size: 0.84rem; color: #cbd5e1;">Mon – Sat: 9:30 AM – 6:30 PM IST</span>
+      </div>
+
+      <!-- Add any additional banner blocks below this line -->
+    </div>
+
+  </aside>
+
+  <!-- Right Side: Contact Details Box -->
+  <div style="box-sizing: border-box; flex: 1 1 auto; display: flex; align-items: flex-start; justify-content: center; padding: 36px 28px 36px 0;">
+    <div style="box-sizing: border-box; width: 100%; max-width: 580px; padding: 32px; border-radius: 20px; background: #0a1938; border: 1.5px solid #162e63; box-shadow: 0 20px 44px rgba(4, 13, 33, 0.35); color: #f8fafc;">
+      <h3 style="margin: 0 0 6px 0; font-size: 1.45rem; color: #ffffff;">Contact Details</h3>
+      <p style="margin: 0 0 20px 0; font-size: 0.9rem; color: #94a3b8;">Enter your information and attach your PDF resume or document.</p>
+
+      <form onsubmit="submitContactApi(event)" style="display: flex; flex-direction: column; gap: 13px;">
+        <input
+          type="text"
+          name="name"
+          placeholder="Your Full Name"
+          required
+          style="box-sizing: border-box; width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid #1e3a8a; background: #040d21; color: #ffffff; font-size: 0.94rem;"
+        />
+        <input
+          type="tel"
+          name="phone"
+          placeholder="Mobile Number (+91)"
+          required
+          style="box-sizing: border-box; width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid #1e3a8a; background: #040d21; color: #ffffff; font-size: 0.94rem;"
+        />
+        <input
+          type="email"
+          name="email"
+          placeholder="Email ID (sample@gmail.com)"
+          required
+          style="box-sizing: border-box; width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid #1e3a8a; background: #040d21; color: #ffffff; font-size: 0.94rem;"
+        />
+        <textarea
+          name="about"
+          rows="4"
+          placeholder="About you (skills, experience, or inquiry)..."
+          required
+          style="box-sizing: border-box; width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid #1e3a8a; background: #040d21; color: #ffffff; font-size: 0.94rem; resize: vertical;"
+        ></textarea>
+
+        <!-- PDF Attachment Input -->
+        <label style="box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 10px; border: 1.5px dashed #38bdf8; background: #040d21; color: #cbd5e1; font-size: 0.88rem; cursor: pointer;">
+          <span style="font-weight: 700; color: #7dd3fc;">Attach PDF (max 5 MB)</span>
+          <input
+            type="file"
+            name="attachment"
+            accept=".pdf,application/pdf"
+            onchange="showSelectedPdf(this)"
+            required
+            style="color: #e2e8f0; font-size: 0.85rem; cursor: pointer;"
+          />
+          <span data-pdf-name style="font-size: 0.8rem; color: #94a3b8;">No PDF selected</span>
+        </label>
+
+        <button
+          type="submit"
+          data-submit-btn
+          style="padding: 13px; border: none; border-radius: 10px; background: linear-gradient(90deg, #f97316, #ea580c); color: #ffffff; font-size: 0.95rem; font-weight: 700; cursor: pointer;"
+        >
+          Send Details
+        </button>
+
+        <p data-form-status style="margin: 4px 0 0 0; font-size: 0.88rem; min-height: 20px; color: #7dd3fc;"></p>
+      </form>
+    </div>
+  </div>
+
+</section>
+
+<script>
+  function showSelectedPdf(input) {
+    const label = input.parentElement.querySelector('[data-pdf-name]');
+    const file = input.files[0];
+
+    if (!file) {
+      label.style.color = '#94a3b8';
+      label.textContent = 'No PDF selected';
+      return;
+    }
+
+    const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+    if (!isPdf) {
+      input.value = '';
+      label.style.color = '#fb923c';
+      label.textContent = 'Only .pdf files are allowed.';
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      input.value = '';
+      label.style.color = '#fb923c';
+      label.textContent = 'PDF must be 5 MB or smaller.';
+      return;
+    }
+
+    label.style.color = '#4ade80';
+    label.textContent = file.name + ' (' + (file.size / 1024).toFixed(1) + ' KB)';
+  }
+
+  async function submitContactApi(event) {
+    event.preventDefault();
+
+    const form = event.target;
+    const button = form.querySelector('[data-submit-btn]');
+    const status = form.querySelector('[data-form-status]');
+    const pdfLabel = form.querySelector('[data-pdf-name]');
+    const API_URL = 'https://YOUR-API-ENDPOINT-URL';
+
+    const formData = new FormData();
+    formData.append('name', form.name.value.trim());
+    formData.append('phone', form.phone.value.trim());
+    formData.append('email', form.email.value.trim());
+    formData.append('about', form.about.value.trim());
+    formData.append('submittedAt', new Date().toISOString());
+
+    const pdfFile = form.attachment.files[0];
+    if (pdfFile) {
+      formData.append('attachment', pdfFile, pdfFile.name);
+    }
+
+    button.disabled = true;
+    button.textContent = 'Uploading...';
+    status.style.color = '#7dd3fc';
+    status.textContent = '';
+
+    try {
+      const response = await fetch(API_URL, {
+        method: 'POST',
+        body: formData
+      });
+
+      if (!response.ok) {
+        throw new Error('Server returned status ' + response.status);
+      }
+
+      form.reset();
+      pdfLabel.style.color = '#94a3b8';
+      pdfLabel.textContent = 'No PDF selected';
+      status.style.color = '#4ade80';
+      status.textContent = 'Details and PDF uploaded successfully.';
+    } catch (error) {
+      status.style.color = '#fb923c';
+      status.textContent = 'Upload failed. Check your API URL and CORS settings.';
+      console.error(error);
+    } finally {
+      button.disabled = false;
+      button.textContent = 'Send Details';
+    }
+  }
+</script>
+
+<!-- Slider Copy 1 -->
+<section data-ortus-slider style="box-sizing: border-box; position: relative; width: 100%; max-width: 1120px; margin: 32px auto; padding: 54px 40px 44px; background: linear-gradient(135deg, #061436 0%, #0b2256 58%, #13347a 100%); border: 2px solid rgba(249, 115, 22, 0.55); border-radius: 26px; box-shadow: 0 28px 60px rgba(6, 20, 54, 0.34), 0 0 38px rgba(249, 115, 22, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.22); overflow: hidden; font-family: 'Segoe UI', system-ui, sans-serif;">
+  <div style="position: absolute; inset: 0; background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px); background-size: 32px 32px; pointer-events: none;"></div>
+  <div style="position: absolute; top: -70px; right: -50px; width: 280px; height: 280px; border-radius: 50%; background: radial-gradient(circle, rgba(249, 115, 22, 0.32) 0%, transparent 70%); pointer-events: none;"></div>
+  <div style="position: absolute; bottom: -80px; left: -60px; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle, rgba(56, 189, 248, 0.25) 0%, transparent 70%); pointer-events: none;"></div>
+
+  <div style="box-sizing: border-box; position: relative; z-index: 2; overflow: hidden; width: 100%;">
+    <div data-ortus-track style="box-sizing: border-box; display: flex; width: 100%; transition: transform 0.65s cubic-bezier(0.25, 1, 0.5, 1);">
+      <div style="box-sizing: border-box; min-width: 100%; padding: 0 16px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px;">
+        <span style="display: inline-block; background: rgba(249, 115, 22, 0.18); border: 1px solid rgba(251, 146, 60, 0.55); color: #fdba74; font-size: 0.74rem; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; padding: 6px 14px; border-radius: 20px;">01 / 05 • Ortus Talent</span>
+        <h2 style="margin: 0; font-size: 2.35rem; line-height: 1.2; color: #ffffff; font-weight: 800; max-width: 740px;">Built for <span style="color: #fb923c;">Day-One Impact</span></h2>
+        <p style="margin: 0; font-size: 1.06rem; line-height: 1.68; color: #cbd5e1; max-width: 660px;">Practical mentoring that turns campus talent into workplace leaders.</p>
+      </div>
+      <div style="box-sizing: border-box; min-width: 100%; padding: 0 16px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px;">
+        <span style="display: inline-block; background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.5); color: #7dd3fc; font-size: 0.74rem; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; padding: 6px 14px; border-radius: 20px;">02 / 05 • Foundation</span>
+        <h2 style="margin: 0; font-size: 2.35rem; line-height: 1.2; color: #ffffff; font-weight: 800; max-width: 740px;">Strong <span style="color: #38bdf8;">Core Clarity</span></h2>
+        <p style="margin: 0; font-size: 1.06rem; line-height: 1.68; color: #cbd5e1; max-width: 660px;">Subject depth and learning agility built for fast-moving teams.</p>
+      </div>
+      <div style="box-sizing: border-box; min-width: 100%; padding: 0 16px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px;">
+        <span style="display: inline-block; background: rgba(249, 115, 22, 0.18); border: 1px solid rgba(251, 146, 60, 0.55); color: #fdba74; font-size: 0.74rem; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; padding: 6px 14px; border-radius: 20px;">03 / 05 • Standards</span>
+        <h2 style="margin: 0; font-size: 2.35rem; line-height: 1.2; color: #ffffff; font-weight: 800; max-width: 740px;">Real <span style="color: #fb923c;">Work Ownership</span></h2>
+        <p style="margin: 0; font-size: 1.06rem; line-height: 1.68; color: #cbd5e1; max-width: 660px;">Clear communication, business tools, quality checks, and deadlines.</p>
+      </div>
+      <div style="box-sizing: border-box; min-width: 100%; padding: 0 16px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px;">
+        <span style="display: inline-block; background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.5); color: #7dd3fc; font-size: 0.74rem; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; padding: 6px 14px; border-radius: 20px;">04 / 05 • The Bridge</span>
+        <h2 style="margin: 0; font-size: 2.35rem; line-height: 1.2; color: #ffffff; font-weight: 800; max-width: 740px;">Live <span style="color: #38bdf8;">Project Practice</span></h2>
+        <p style="margin: 0; font-size: 1.06rem; line-height: 1.68; color: #cbd5e1; max-width: 660px;">Guided simulations across IT, BPO, BPM, and enterprise workflows.</p>
+      </div>
+      <div style="box-sizing: border-box; min-width: 100%; padding: 0 16px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px;">
+        <span style="display: inline-block; background: rgba(249, 115, 22, 0.18); border: 1px solid rgba(251, 146, 60, 0.55); color: #fdba74; font-size: 0.74rem; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; padding: 6px 14px; border-radius: 20px;">05 / 05 • Readiness</span>
+        <h2 style="margin: 0; font-size: 2.35rem; line-height: 1.2; color: #ffffff; font-weight: 800; max-width: 740px;">Confident <span style="color: #fb923c;">Career Launch</span></h2>
+        <p style="margin: 0; font-size: 1.06rem; line-height: 1.68; color: #cbd5e1; max-width: 660px;">Role-aligned graduates ready for Hosur, Bengaluru, and Chennai hubs.</p>
+      </div>
+    </div>
+
+    <div style="height: 3px; width: 72px; margin: 24px auto 18px; border-radius: 4px; background: linear-gradient(90deg, #f97316, #38bdf8);"></div>
+    <div data-ortus-dots style="display: flex; justify-content: center; align-items: center; gap: 8px;">
+      <button type="button" style="width: 30px; height: 8px; border-radius: 99px; border: none; background: #f97316; cursor: pointer; transition: 0.3s; padding: 0;"></button>
+      <button type="button" style="width: 10px; height: 8px; border-radius: 99px; border: none; background: rgba(255, 255, 255, 0.3); cursor: pointer; transition: 0.3s; padding: 0;"></button>
+      <button type="button" style="width: 10px; height: 8px; border-radius: 99px; border: none; background: rgba(255, 255, 255, 0.3); cursor: pointer; transition: 0.3s; padding: 0;"></button>
+      <button type="button" style="width: 10px; height: 8px; border-radius: 99px; border: none; background: rgba(255, 255, 255, 0.3); cursor: pointer; transition: 0.3s; padding: 0;"></button>
+      <button type="button" style="width: 10px; height: 8px; border-radius: 99px; border: none; background: rgba(255, 255, 255, 0.3); cursor: pointer; transition: 0.3s; padding: 0;"></button>
+    </div>
+  </div>
+</section>
+
+<!-- Single Shared Script (Drives Every Slider Independently) -->
+<script>
+  (function () {
+    const controllers = new WeakMap();
+    const sliders = document.querySelectorAll('[data-ortus-slider], #ortusLeftSlider');
+
+    sliders.forEach((slider) => {
+      const track = slider.querySelector('[data-ortus-track], #ortusLeftTrack');
+      const dotsWrap = slider.querySelector('[data-ortus-dots], #ortusLeftDots');
+      if (!track || !dotsWrap) return;
+
+      const dots = Array.from(dotsWrap.querySelectorAll('button'));
+      const total = track.children.length;
+      if (!total) return;
+
+      let current = 0;
+      let timer = null;
+
+      function updateSlide(index) {
+        current = ((index % total) + total) % total;
+        track.style.transform = `translateX(-${current * 100}%)`;
+        dots.forEach((dot, i) => {
+          const active = i === current;
+          dot.style.width = active ? '30px' : '10px';
+          dot.style.background = active ? '#f97316' : 'rgba(255, 255, 255, 0.3)';
+          dot.setAttribute('aria-current', active ? 'true' : 'false');
+        });
+      }
+
+      function stopAuto() {
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+        }
+      }
+
+      function startAuto() {
+        stopAuto();
+        timer = setInterval(() => updateSlide(current + 1), 2000);
+      }
+
+      const controller = {
+        goTo(index) {
+          updateSlide(index);
+          startAuto();
+        }
+      };
+
+      controllers.set(slider, controller);
+      dots.forEach((dot, i) => {
+        dot.onclick = () => controller.goTo(i);
+      });
+
+      slider.addEventListener('mouseenter', stopAuto);
+      slider.addEventListener('mouseleave', startAuto);
+
+      updateSlide(0);
+      startAuto();
+    });
+
+    window.setOrtusLeftSlide = function (index, buttonEl) {
+      const slider = buttonEl
+        ? buttonEl.closest('[data-ortus-slider], #ortusLeftSlider')
+        : sliders[0];
+      const controller = slider && controllers.get(slider);
+      if (controller) controller.goTo(index);
+    };
+  })();
+</script>
+
+
+
+   <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 24px;">
+<button
+  type="button"
+  class="btn-next"
+  onclick="switchPage('service')"
+  style="box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px; padding: 13px 26px; border-radius: 999px; background: linear-gradient(135deg, #0b2256 0%, #13347a 60%, #f97316 145%); color: #ffffff; border: 1.5px solid rgba(251, 146, 60, 0.65); font-family: 'Segoe UI', system-ui, sans-serif; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.3px; cursor: pointer; box-shadow: 0 12px 26px rgba(6, 20, 54, 0.28), 0 0 18px rgba(249, 115, 22, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.25); transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;"
+  onmouseenter="this.style.transform='translateY(-3px)'; this.style.borderColor='#fb923c'; this.style.boxShadow='0 18px 34px rgba(6, 20, 54, 0.38), 0 0 26px rgba(249, 115, 22, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.35)'; this.firstElementChild.style.transform='translateX(-4px)';"
+  onmouseleave="this.style.transform='translateY(0)'; this.style.borderColor='rgba(251, 146, 60, 0.65)'; this.style.boxShadow='0 12px 26px rgba(6, 20, 54, 0.28), 0 0 18px rgba(249, 115, 22, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.25)'; this.firstElementChild.style.transform='translateX(0)';"
+>
+<span>Service</span>
+</button>
+
+  <button
+    type="button"
+    class="btn-next"
+    onclick="switchPage('dashboard')"
+    style="box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px; padding: 13px 26px; border-radius: 999px; background: linear-gradient(135deg, #0b2256 0%, #13347a 60%, #f97316 145%); color: #ffffff; border: 1.5px solid rgba(251, 146, 60, 0.65); font-family: 'Segoe UI', system-ui, sans-serif; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.3px; cursor: pointer; box-shadow: 0 12px 26px rgba(6, 20, 54, 0.28), 0 0 18px rgba(249, 115, 22, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.25); transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;"
+    onmouseenter="this.style.transform='translateY(-3px)'; this.style.borderColor='#fb923c'; this.style.boxShadow='0 18px 34px rgba(6, 20, 54, 0.38), 0 0 26px rgba(249, 115, 22, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.35)'; this.firstElementChild.style.transform='translateX(-4px)';"
+    onmouseleave="this.style.transform='translateY(0)'; this.style.borderColor='rgba(251, 146, 60, 0.65)'; this.style.boxShadow='0 12px 26px rgba(6, 20, 54, 0.28), 0 0 18px rgba(249, 115, 22, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.25)'; this.firstElementChild.style.transform='translateX(0)';"
+  >
+    <span style="display: inline-block; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);">Dashboard</span>
+  </button>
+ </main>
+
+
+<script>
+  function switchPage(pageId) {
+    const targetPage = document.getElementById('page-' + pageId);
+    if (!targetPage) {
+      console.error('Missing section with id="page-' + pageId + '"');
+      return;
+    }
+
+    document.querySelectorAll('.page-view').forEach(page => {
+      page.classList.remove('active-page');
+    });
+    targetPage.classList.add('active-page');
+
+    document.querySelectorAll('#mainNav a').forEach(link => {
+      link.classList.remove('active');
+    });
+    const activeTab = document.getElementById('nav-' + pageId);
+    if (activeTab) {
+      activeTab.classList.add('active');
+    }
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Brouchere. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
